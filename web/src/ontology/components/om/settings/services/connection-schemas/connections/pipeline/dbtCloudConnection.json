@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DBTCloudConnection",
+  "description": "DBT Cloud 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.pipeline.DBTCloudConnection",
+  "definitions": {
+    "DBTCloudType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["DBTCloud"],
+      "default": "DBTCloud"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "DBTCloud",
+      "type": "string",
+      "enum": ["DBTCloud"]
+    },
+    "host": {
+      "expose": true,
+      "title": "Host",
+      "description": "DBT Cloud 访问 URL。",
+      "type": "string",
+      "format": "uri"
+    },
+    "discoveryAPI": {
+      "expose": true,
+      "title": "Discovery API URL",
+      "description": "DBT Cloud 元数据 API URL。",
+      "type": "string",
+      "format": "uri"
+    },
+    "accountId": {
+      "title": "Account Id",
+      "description": "DBT Cloud 账户 ID。",
+      "type": "string"
+    },
+    "jobIds": {
+      "title": "Job Ids",
+      "description": "DBT Cloud 作业 ID 列表，以逗号 `,` 分隔。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "projectIds": {
+      "title": "Project Ids",
+      "description": "DBT Cloud 项目 ID 列表，以逗号 `,` 分隔。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "environmentIds": {
+      "title": "Environment Ids",
+      "description": "DBT Cloud 环境 ID 列表，以逗号 `,` 分隔。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "numberOfRuns": {
+      "title": "Number of Runs",
+      "description": "从 DBT Cloud 获取的运行记录数量。",
+      "type": "integer",
+      "default": 100
+    },
+    "token": {
+      "title": "Token",
+      "description": "连接 DBT Cloud 所需的 Token。",
+      "type": "string",
+      "format": "password"
+    },
+    "pipelineFilterPattern": {
+      "description": "用于排除流水线的正则表达式。",
+      "title": "Default Pipeline Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["host", "discoveryAPI", "accountId", "token"]
+}

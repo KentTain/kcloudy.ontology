@@ -1,0 +1,565 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenLineageConnection",
+  "description": "OpenLineage 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.pipeline.OpenLineageConnection",
+  "definitions": {
+    "OpenLineageType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["OpenLineage"],
+      "default": "OpenLineage"
+    },
+    "kafkaBrokerConfig": {
+      "title": "Kafka",
+      "description": "OpenLineage 事件的 Kafka broker 配置。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brokersUrl": {
+          "title": "Kafka Brokers List",
+          "description": "Kafka Bootstrap Servers 地址。",
+          "type": "string"
+        },
+        "topicName": {
+          "title": "Topic Name",
+          "description": "拉取 OpenLineage 事件的 Topic 名称。",
+          "type": "string"
+        },
+        "consumerGroupName": {
+          "title": "Consumer Group",
+          "description": "Kafka 消费者组名称。",
+          "type": "string"
+        },
+        "consumerOffsets": {
+          "title": "Initial Consumer Offsets",
+          "description": "Kafka 消费者初始偏移量。",
+          "default": "earliest",
+          "type": "string",
+          "enum": ["earliest", "latest"],
+          "javaEnums": [
+            {
+              "name": "earliest"
+            },
+            {
+              "name": "latest"
+            }
+          ]
+        },
+        "poolTimeout": {
+          "title": "Single Pool Call Timeout",
+          "description": "单次轮询允许的最大等待时间。",
+          "type": "number",
+          "default": 1
+        },
+        "sessionTimeout": {
+          "title": "Broker Inactive Session Timeout",
+          "description": "允许的最大不活动时间。",
+          "type": "integer",
+          "default": 30
+        },
+        "securityProtocol": {
+          "title": "Kafka Security Protocol",
+          "description": "Kafka 安全协议配置。",
+          "default": "PLAINTEXT",
+          "type": "string",
+          "enum": ["PLAINTEXT", "SASL_PLAINTEXT", "SSL", "SASL_SSL"],
+          "javaEnums": [
+            {
+              "name": "PLAINTEXT"
+            },
+            {
+              "name": "SASL_PLAINTEXT"
+            },
+            {
+              "name": "SSL"
+            },
+            {
+              "name": "SASL_SSL"
+            }
+          ]
+        },
+        "sslConfig": {
+          "title": "SSL",
+          "description": "SSL 配置详情。",
+          "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+          "mask": true,
+          "oneOf": [
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "title": "Validate SSL Client Config",
+              "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+              "additionalProperties": false,
+              "properties": {
+                "caCertificate": {
+                  "title": "CA Certificate",
+                  "description": "用于 SSL 验证的 CA 证书。",
+                  "type": "string",
+                  "format": "password",
+                  "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+                  "uiFieldType": "fileOrInput"
+                },
+                "sslCertificate": {
+                  "title": "SSL Certificate",
+                  "description": "用于客户端认证的 SSL 证书。",
+                  "type": "string",
+                  "format": "password",
+                  "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+                  "uiFieldType": "fileOrInput"
+                },
+                "sslKey": {
+                  "title": "SSL Key",
+                  "description": "与 SSL 证书关联的私钥。",
+                  "type": "string",
+                  "format": "password",
+                  "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+                  "uiFieldType": "fileOrInput"
+                }
+              }
+            }
+          ]
+        },
+        "saslConfig": {
+          "title": "SASL",
+          "description": "SASL 配置详情。",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.sasl.SASLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "saslMechanism": {
+              "title": "SASL Mechanism",
+              "description": "SASL 安全机制。",
+              "default": "PLAIN",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "javaType": "org.openmetadata.schema.services.connections.messaging.SaslMechanismType",
+              "type": "string",
+              "enum": ["PLAIN", "GSSAPI", "SCRAM-SHA-256", "SCRAM-SHA-512", "OAUTHBEARER"]
+            },
+            "saslUsername": {
+              "title": "SASL Username",
+              "description": "SASL 认证用户名。",
+              "type": "string"
+            },
+            "saslPassword": {
+              "title": "SASL Password",
+              "description": "SASL 认证密码。",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": ["brokersUrl", "topicName"]
+    },
+    "kinesisBrokerConfig": {
+      "title": "Kinesis",
+      "description": "OpenLineage 事件的 AWS Kinesis Data Streams 配置。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "streamName": {
+          "title": "Stream Name",
+          "description": "Kinesis Data Stream 名称。",
+          "type": "string"
+        },
+        "awsConfig": {
+          "title": "AWS Credentials Configuration",
+          "description": "AWS 凭证配置。",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+          "properties": {
+            "enabled": {
+              "title": "Enable IAM Auth",
+              "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+              "type": "boolean",
+              "default": false
+            },
+            "awsAccessKeyId": {
+              "title": "AWS Access Key ID",
+              "description": "AWS Access Key ID（访问密钥 ID）。",
+              "type": "string"
+            },
+            "awsSecretAccessKey": {
+              "title": "AWS Secret Access Key",
+              "description": "AWS Secret Access Key（秘密访问密钥）。",
+              "type": "string",
+              "format": "password"
+            },
+            "awsRegion": {
+              "title": "AWS Region",
+              "description": "AWS 区域。",
+              "type": "string"
+            },
+            "awsSessionToken": {
+              "title": "AWS Session Token",
+              "description": "AWS Session Token（会话令牌）。",
+              "type": "string"
+            },
+            "endPointURL": {
+              "title": "Endpoint URL",
+              "description": "AWS 端点 URL。",
+              "type": "string",
+              "format": "uri"
+            },
+            "profileName": {
+              "title": "Profile Name",
+              "description": "与 boto 会话一起使用的配置文件名称。",
+              "type": "string"
+            },
+            "assumeRoleArn": {
+              "title": "Role Arn for Assume Role",
+              "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+              "type": "string"
+            },
+            "assumeRoleSessionName": {
+              "title": "Role Session Name for Assume Role",
+              "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+              "type": "string",
+              "default": "OpenMetadataSession"
+            },
+            "assumeRoleSourceIdentity": {
+              "title": "Source Identity for Assume Role",
+              "description": "Assume Role 的源身份。Assume Role 时可选。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["awsRegion"]
+        },
+        "consumerOffsets": {
+          "title": "Initial Consumer Offsets",
+          "description": "Kinesis 分片迭代器初始类型。",
+          "default": "TRIM_HORIZON",
+          "type": "string",
+          "enum": ["TRIM_HORIZON", "LATEST"],
+          "javaEnums": [
+            {
+              "name": "TRIM_HORIZON"
+            },
+            {
+              "name": "LATEST"
+            }
+          ]
+        },
+        "poolTimeout": {
+          "title": "Poll Interval",
+          "description": "轮询间隔（秒）。",
+          "type": "number",
+          "default": 1
+        },
+        "sessionTimeout": {
+          "title": "Session Timeout",
+          "description": "最大不活动超时时间（秒）。",
+          "type": "integer",
+          "default": 30
+        }
+      },
+      "required": ["streamName", "awsConfig"]
+    }
+  },
+  "properties": {
+    "type": {
+      "description": "服务类型。",
+      "default": "OpenLineage",
+      "type": "string",
+      "enum": ["OpenLineage"]
+    },
+    "brokerConfig": {
+      "title": "Broker Configuration",
+      "description": "事件 broker 配置。可选择 Kafka 或 Kinesis。",
+      "oneOf": [
+        {
+          "title": "Kafka",
+          "description": "用于 OpenLineage 事件的 Kafka broker 配置。",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "brokersUrl": {
+              "title": "Kafka Brokers List",
+              "description": "Kafka Bootstrap Servers 地址。",
+              "type": "string"
+            },
+            "topicName": {
+              "title": "Topic Name",
+              "description": "拉取 OpenLineage 事件的 Topic 名称。",
+              "type": "string"
+            },
+            "consumerGroupName": {
+              "title": "Consumer Group",
+              "description": "Kafka 消费者组名称。",
+              "type": "string"
+            },
+            "consumerOffsets": {
+              "title": "Initial Consumer Offsets",
+              "description": "Kafka consumer 初始 offset。",
+              "default": "earliest",
+              "type": "string",
+              "enum": ["earliest", "latest"],
+              "javaEnums": [
+                {
+                  "name": "earliest"
+                },
+                {
+                  "name": "latest"
+                }
+              ]
+            },
+            "poolTimeout": {
+              "title": "Single Pool Call Timeout",
+              "description": "允许的最大等待时间。",
+              "type": "number",
+              "default": 1
+            },
+            "sessionTimeout": {
+              "title": "Broker Inactive Session Timeout",
+              "description": "允许的最大不活动时间。",
+              "type": "integer",
+              "default": 30
+            },
+            "securityProtocol": {
+              "title": "Kafka Security Protocol",
+              "description": "Kafka 安全协议配置。",
+              "default": "PLAINTEXT",
+              "type": "string",
+              "enum": ["PLAINTEXT", "SASL_PLAINTEXT", "SSL", "SASL_SSL"],
+              "javaEnums": [
+                {
+                  "name": "PLAINTEXT"
+                },
+                {
+                  "name": "SASL_PLAINTEXT"
+                },
+                {
+                  "name": "SSL"
+                },
+                {
+                  "name": "SASL_SSL"
+                }
+              ]
+            },
+            "sslConfig": {
+              "title": "SSL",
+              "description": "SSL 配置详情。",
+              "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+              "mask": true,
+              "oneOf": [
+                {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "title": "Validate SSL Client Config",
+                  "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+                  "type": "object",
+                  "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+                  "additionalProperties": false,
+                  "properties": {
+                    "caCertificate": {
+                      "title": "CA Certificate",
+                      "description": "用于 SSL 验证的 CA 证书。",
+                      "type": "string",
+                      "format": "password",
+                      "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+                      "uiFieldType": "fileOrInput"
+                    },
+                    "sslCertificate": {
+                      "title": "SSL Certificate",
+                      "description": "用于客户端认证的 SSL 证书。",
+                      "type": "string",
+                      "format": "password",
+                      "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+                      "uiFieldType": "fileOrInput"
+                    },
+                    "sslKey": {
+                      "title": "SSL Key",
+                      "description": "与 SSL 证书关联的私钥。",
+                      "type": "string",
+                      "format": "password",
+                      "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+                      "uiFieldType": "fileOrInput"
+                    }
+                  }
+                }
+              ]
+            },
+            "saslConfig": {
+              "title": "SASL",
+              "description": "SASL 配置详情。",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.sasl.SASLClientConfig",
+              "additionalProperties": false,
+              "properties": {
+                "saslMechanism": {
+                  "title": "SASL Mechanism",
+                  "description": "SASL 安全机制。",
+                  "default": "PLAIN",
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "javaType": "org.openmetadata.schema.services.connections.messaging.SaslMechanismType",
+                  "type": "string",
+                  "enum": ["PLAIN", "GSSAPI", "SCRAM-SHA-256", "SCRAM-SHA-512", "OAUTHBEARER"]
+                },
+                "saslUsername": {
+                  "title": "SASL Username",
+                  "description": "SASL 认证用户名。",
+                  "type": "string"
+                },
+                "saslPassword": {
+                  "title": "SASL Password",
+                  "description": "SASL 认证密码。",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": ["brokersUrl", "topicName"]
+        },
+        {
+          "title": "Kinesis",
+          "description": "用于 OpenLineage 事件的 AWS Kinesis Data Streams 配置。",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "streamName": {
+              "title": "Stream Name",
+              "description": "Kinesis Data Stream 名称。",
+              "type": "string"
+            },
+            "awsConfig": {
+              "title": "AWS Credentials Configuration",
+              "description": "AWS 凭据配置。",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+              "properties": {
+                "enabled": {
+                  "title": "Enable IAM Auth",
+                  "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+                  "type": "boolean",
+                  "default": false
+                },
+                "awsAccessKeyId": {
+                  "title": "AWS Access Key ID",
+                  "description": "AWS Access Key ID（访问密钥 ID）。",
+                  "type": "string"
+                },
+                "awsSecretAccessKey": {
+                  "title": "AWS Secret Access Key",
+                  "description": "AWS Secret Access Key（秘密访问密钥）。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "awsRegion": {
+                  "title": "AWS Region",
+                  "description": "AWS 区域。",
+                  "type": "string"
+                },
+                "awsSessionToken": {
+                  "title": "AWS Session Token",
+                  "description": "AWS Session Token（会话令牌）。",
+                  "type": "string"
+                },
+                "endPointURL": {
+                  "title": "Endpoint URL",
+                  "description": "AWS 端点 URL。",
+                  "type": "string",
+                  "format": "uri"
+                },
+                "profileName": {
+                  "title": "Profile Name",
+                  "description": "与 boto 会话一起使用的配置文件名称。",
+                  "type": "string"
+                },
+                "assumeRoleArn": {
+                  "title": "Role Arn for Assume Role",
+                  "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+                  "type": "string"
+                },
+                "assumeRoleSessionName": {
+                  "title": "Role Session Name for Assume Role",
+                  "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+                  "type": "string",
+                  "default": "OpenMetadataSession"
+                },
+                "assumeRoleSourceIdentity": {
+                  "title": "Source Identity for Assume Role",
+                  "description": "Assume Role 的源身份。Assume Role 时可选。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": ["awsRegion"]
+            },
+            "consumerOffsets": {
+              "title": "Initial Consumer Offsets",
+              "description": "Kinesis shard 初始 iterator 类型。",
+              "default": "TRIM_HORIZON",
+              "type": "string",
+              "enum": ["TRIM_HORIZON", "LATEST"],
+              "javaEnums": [
+                {
+                  "name": "TRIM_HORIZON"
+                },
+                {
+                  "name": "LATEST"
+                }
+              ]
+            },
+            "poolTimeout": {
+              "title": "Poll Interval",
+              "description": "轮询间隔，单位为秒。",
+              "type": "number",
+              "default": 1
+            },
+            "sessionTimeout": {
+              "title": "Session Timeout",
+              "description": "最大不活动超时时间，单位为秒。",
+              "type": "integer",
+              "default": 30
+            }
+          },
+          "required": ["streamName", "awsConfig"]
+        }
+      ]
+    },
+    "namespaceToServiceMapping": {
+      "title": "Namespace to Service Mapping",
+      "description": "将 OpenLineage 数据集命名空间（或前缀）映射到 OpenMetadata 数据库服务名称。当存在多个同类型服务时使用。示例：'mysql://cluster-a:3306' -> 'mysql-cluster-a'。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "pipelineFilterPattern": {
+      "description": "用于排除流水线的正则表达式。",
+      "title": "Default Pipeline Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["brokerConfig"],
+  "additionalProperties": false
+}

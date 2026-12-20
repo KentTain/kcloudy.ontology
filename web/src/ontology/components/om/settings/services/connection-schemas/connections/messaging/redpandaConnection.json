@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RedpandaConnection",
+  "description": "Redpanda 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.messaging.RedpandaConnection",
+  "definitions": {
+    "RedpandaType": {
+      "description": "Redpanda 服务类型。",
+      "type": "string",
+      "enum": ["Redpanda"],
+      "default": "Redpanda"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Redpanda",
+      "type": "string",
+      "enum": ["Redpanda"]
+    },
+    "bootstrapServers": {
+      "title": "Bootstrap Servers",
+      "description": "Redpanda 引导服务器，以逗号分隔，例如：host1:9092,host2:9092。",
+      "type": "string"
+    },
+    "schemaRegistryURL": {
+      "title": "Schema Registry URL",
+      "description": "Confluent Redpanda Schema Registry 地址。",
+      "type": "string",
+      "format": "uri"
+    },
+    "saslUsername": {
+      "title": "SASL Username",
+      "description": "sasl.username 消费者配置属性。",
+      "type": "string"
+    },
+    "saslPassword": {
+      "title": "SASL Password",
+      "description": "sasl.password 消费者配置属性。",
+      "type": "string",
+      "format": "password"
+    },
+    "schemaRegistryTopicSuffixName": {
+      "title": "Schema Registry Topic Suffix Name",
+      "description": "Schema Registry 主题后缀名。追加到主题名后，用于从注册中心获取主题 schema。",
+      "type": "string",
+      "default": "-value"
+    },
+    "securityProtocol": {
+      "title": "Security Protocol",
+      "description": "security.protocol 消费者配置属性。",
+      "type": "string",
+      "enum": ["PLAINTEXT", "SASL_PLAINTEXT", "SASL_SSL", "SSL"],
+      "default": "PLAINTEXT"
+    },
+    "saslMechanism": {
+      "title": "SASL Mechanism",
+      "description": "sasl.mechanism 消费者配置属性。",
+      "default": "PLAIN",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "javaType": "org.openmetadata.schema.services.connections.messaging.SaslMechanismType",
+      "type": "string",
+      "enum": ["PLAIN", "GSSAPI", "SCRAM-SHA-256", "SCRAM-SHA-512", "OAUTHBEARER"]
+    },
+    "basicAuthUserInfo": {
+      "title": "Schema Registry Basic Auth User Info",
+      "description": "basic.auth.user.info Schema Registry 配置属性，HTTP 客户端凭据，格式为 username:password。",
+      "type": "string",
+      "format": "password"
+    },
+    "consumerConfig": {
+      "title": "Consumer Config",
+      "description": "Confluent Redpanda 消费者配置。",
+      "type": "object",
+      "default": {},
+      "additionalProperties": true
+    },
+    "schemaRegistryConfig": {
+      "title": "Schema Registry Config",
+      "description": "Confluent Redpanda Schema Registry 配置。",
+      "type": "object",
+      "default": {},
+      "additionalProperties": true
+    },
+    "topicFilterPattern": {
+      "description": "仅获取匹配该模式的主题的正则表达式。",
+      "title": "Default Topic Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["bootstrapServers"]
+}

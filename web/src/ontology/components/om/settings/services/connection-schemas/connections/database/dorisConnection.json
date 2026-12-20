@@ -1,0 +1,225 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DorisConnection",
+  "description": "Doris 数据库连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.DorisConnection",
+  "definitions": {
+    "dorisType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Doris"],
+      "default": "Doris"
+    },
+    "dorisScheme": {
+      "description": "SQLAlchemy 驱动 scheme 选项。",
+      "type": "string",
+      "enum": ["doris"],
+      "default": "doris"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Doris",
+      "type": "string",
+      "enum": ["Doris"]
+    },
+    "scheme": {
+      "title": "Connection Scheme",
+      "description": "SQLAlchemy 驱动 scheme 选项。",
+      "default": "doris",
+      "type": "string",
+      "enum": ["doris"]
+    },
+    "username": {
+      "title": "Username",
+      "description": "连接 Doris 的用户名。该用户应具有读取 Doris 中所有元数据的权限。",
+      "type": "string"
+    },
+    "password": {
+      "title": "Password",
+      "description": "连接 Doris 的密码。",
+      "type": "string",
+      "format": "password"
+    },
+    "hostPort": {
+      "title": "Host and Port",
+      "description": "Doris 服务的主机和端口。",
+      "type": "string"
+    },
+    "databaseName": {
+      "title": "Database Name",
+      "description": "在 OpenMetadata 中为此数据库指定的可选名称。留空时将使用 default 作为数据库名。",
+      "type": "string"
+    },
+    "databaseSchema": {
+      "title": "Database Schema",
+      "description": "数据源的数据库 Schema。此为可选参数，若希望将元数据读取限制在单个 schema 内可设置。留空时，OpenMetadata 采集将尝试扫描所有 schema。",
+      "type": "string"
+    },
+    "sslConfig": {
+      "title": "SSL",
+      "description": "SSL 配置详情。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Validate SSL Client Config",
+          "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "caCertificate": {
+              "title": "CA Certificate",
+              "description": "用于 SSL 验证的 CA 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslCertificate": {
+              "title": "SSL Certificate",
+              "description": "用于客户端认证的 SSL 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslKey": {
+              "title": "SSL Key",
+              "description": "与 SSL 证书关联的私钥。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            }
+          }
+        }
+      ]
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "仅包含/排除匹配该模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsDBTExtraction": {
+      "description": "支持 DBT 提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsProfiler": {
+      "title": "Supports Profiler",
+      "description": "支持 Profiler",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsQueryComment": {
+      "title": "Supports Query Comment",
+      "description": "对于使用 SQLAlchemy 的 Database Service，设为 True 可为从 OpenMetadata 运行的所有查询启用 comment。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsViewLineageExtraction": {
+      "title": "Supports View Lineage",
+      "description": "支持 View Lineage 提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["hostPort", "username"]
+}

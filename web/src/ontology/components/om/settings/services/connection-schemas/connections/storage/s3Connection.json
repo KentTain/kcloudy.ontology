@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "S3 Connection",
+  "description": "S3 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.storage.S3Connection",
+  "definitions": {
+    "s3Type": {
+      "description": "S3 服务类型。",
+      "type": "string",
+      "enum": ["S3"],
+      "default": "S3"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "S3",
+      "type": "string",
+      "enum": ["S3"]
+    },
+    "awsConfig": {
+      "title": "AWS Credentials Configuration",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "description": "AWS 凭据配置。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+      "properties": {
+        "enabled": {
+          "title": "Enable IAM Auth",
+          "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+          "type": "boolean",
+          "default": false
+        },
+        "awsAccessKeyId": {
+          "title": "AWS Access Key ID",
+          "description": "AWS Access Key ID（访问密钥 ID）。",
+          "type": "string"
+        },
+        "awsSecretAccessKey": {
+          "title": "AWS Secret Access Key",
+          "description": "AWS Secret Access Key（秘密访问密钥）。",
+          "type": "string",
+          "format": "password"
+        },
+        "awsRegion": {
+          "title": "AWS Region",
+          "description": "AWS 区域。",
+          "type": "string"
+        },
+        "awsSessionToken": {
+          "title": "AWS Session Token",
+          "description": "AWS Session Token（会话令牌）。",
+          "type": "string"
+        },
+        "endPointURL": {
+          "title": "Endpoint URL",
+          "description": "AWS 端点 URL。",
+          "type": "string",
+          "format": "uri"
+        },
+        "profileName": {
+          "title": "Profile Name",
+          "description": "与 boto 会话一起使用的配置文件名称。",
+          "type": "string"
+        },
+        "assumeRoleArn": {
+          "title": "Role Arn for Assume Role",
+          "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+          "type": "string"
+        },
+        "assumeRoleSessionName": {
+          "title": "Role Session Name for Assume Role",
+          "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+          "type": "string",
+          "default": "OpenMetadataSession"
+        },
+        "assumeRoleSourceIdentity": {
+          "title": "Source Identity for Assume Role",
+          "description": "Assume Role 的源身份。Assume Role 时可选。",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["awsRegion"]
+    },
+    "bucketNames": {
+      "title": "Bucket Names",
+      "description": "数据源的存储桶名称列表。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": null
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "containerFilterPattern": {
+      "description": "仅获取匹配该模式的容器的正则表达式。",
+      "title": "Default Storage container Filter Pattern",
+      "default": {
+        "includes": [],
+        "excludes": ["_SUCCESS"]
+      },
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsProfiler": {
+      "title": "Supports Profiler",
+      "description": "支持 Profiler",
+      "type": "boolean",
+      "default": true
+    },
+    "consoleEndpointURL": {
+      "title": "Console Endpoint URL",
+      "description": "S3 兼容服务的控制台 Endpoint URL。",
+      "type": "string",
+      "format": "uri"
+    }
+  },
+  "additionalProperties": false,
+  "required": ["awsConfig"]
+}

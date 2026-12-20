@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CustomStorageConnection",
+  "description": "自定义存储服务连接配置，用于接入 OpenMetadata 尚不支持的源。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.storage.CustomStorageConnection",
+  "definitions": {
+    "customStorageType": {
+      "title": "Service Type",
+      "description": "自定义存储服务类型。",
+      "type": "string",
+      "enum": ["CustomStorage"],
+      "default": "CustomStorage"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "自定义存储服务类型。",
+      "default": "CustomStorage",
+      "type": "string",
+      "enum": ["CustomStorage"]
+    },
+    "sourcePythonClass": {
+      "title": "Source Python Class Name",
+      "description": "采集工作流实例化时使用的 Source Python 类名。",
+      "type": "string"
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "containerFilterPattern": {
+      "description": "仅获取匹配该模式的容器的正则表达式。",
+      "title": "Default Storage container Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsProfiler": {
+      "title": "Supports Profiler",
+      "description": "支持 Profiler",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": true,
+  "required": ["type"]
+}

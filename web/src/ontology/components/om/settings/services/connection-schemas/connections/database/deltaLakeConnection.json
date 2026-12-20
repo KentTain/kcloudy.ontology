@@ -1,0 +1,379 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DeltaLakeConnection",
+  "description": "DeltaLake 数据库连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.DeltaLakeConnection",
+  "definitions": {
+    "deltaLakeType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["DeltaLake"],
+      "default": "DeltaLake"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "DeltaLake",
+      "type": "string",
+      "enum": ["DeltaLake"]
+    },
+    "configSource": {
+      "title": "DeltaLake Configuration Source",
+      "description": "可用于获取元数据的来源。",
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "MetastoreConfig",
+          "description": "DeltaLake Metastore 配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.services.connections.database.deltalake.MetastoreConfig",
+          "definitions": {
+            "metastoreHostPortConnection": {
+              "title": "Hive Metastore Service",
+              "type": "object",
+              "properties": {
+                "metastoreHostPort": {
+                  "title": "Hive Metastore Service",
+                  "description": "Metastore 服务的 Thrift 连接，例如 localhost:9083。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "metastoreDbConnection": {
+              "title": "Hive Metastore Database",
+              "type": "object",
+              "properties": {
+                "metastoreDb": {
+                  "title": "Hive Metastore Database",
+                  "description": "Metastore 数据库的 JDBC 连接，例如 jdbc:mysql://localhost:3306/demo_hive。",
+                  "type": "string"
+                },
+                "username": {
+                  "title": "Connection UserName",
+                  "description": "连接 metastore 数据库使用的用户名。该值会映射为 spark.hadoop.javax.jdo.option.ConnectionUserName Spark 属性。",
+                  "type": "string"
+                },
+                "password": {
+                  "title": "Connection Password",
+                  "description": "连接 metastore 数据库使用的密码。该值会映射为 spark.hadoop.javax.jdo.option.ConnectionPassword Spark 属性。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "driverName": {
+                  "title": "Connection Driver Name",
+                  "description": "JDBC Metastore 驱动类名。将映射为 Spark 属性 spark.hadoop.javax.jdo.option.ConnectionDriverName，例如 org.mariadb.jdbc.Driver。",
+                  "type": "string"
+                },
+                "jdbcDriverClassPath": {
+                  "title": "JDBC Driver Class Path",
+                  "description": "JDBC 连接所需驱动的类路径。将映射为 Spark 属性 spark.driver.extraClassPath。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "metastoreFilePathConnection": {
+              "title": "Hive Metastore File Path",
+              "type": "object",
+              "properties": {
+                "metastoreFilePath": {
+                  "title": "Hive Metastore File Path",
+                  "description": "本地 Metastore 数据文件路径，例如 /tmp/metastore.db。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "properties": {
+            "connection": {
+              "title": "Connection",
+              "description": "Metastore 连接配置，取决于 metastore 类型。",
+              "oneOf": [
+                {
+                  "title": "Hive Metastore Service",
+                  "type": "object",
+                  "properties": {
+                    "metastoreHostPort": {
+                      "title": "Hive Metastore Service",
+                      "description": "Metastore 服务的 Thrift 连接，例如 localhost:9083。",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "title": "Hive Metastore Database",
+                  "type": "object",
+                  "properties": {
+                    "metastoreDb": {
+                      "title": "Hive Metastore Database",
+                      "description": "Metastore 数据库的 JDBC 连接，例如 jdbc:mysql://localhost:3306/demo_hive。",
+                      "type": "string"
+                    },
+                    "username": {
+                      "title": "Connection UserName",
+                      "description": "连接 metastore 数据库使用的用户名。该值会映射为 spark.hadoop.javax.jdo.option.ConnectionUserName Spark 属性。",
+                      "type": "string"
+                    },
+                    "password": {
+                      "title": "Connection Password",
+                      "description": "连接 metastore 数据库使用的密码。该值会映射为 spark.hadoop.javax.jdo.option.ConnectionPassword Spark 属性。",
+                      "type": "string",
+                      "format": "password"
+                    },
+                    "driverName": {
+                      "title": "Connection Driver Name",
+                      "description": "JDBC Metastore 驱动类名。将映射为 Spark 属性 spark.hadoop.javax.jdo.option.ConnectionDriverName，例如 org.mariadb.jdbc.Driver。",
+                      "type": "string"
+                    },
+                    "jdbcDriverClassPath": {
+                      "title": "JDBC Driver Class Path",
+                      "description": "JDBC 连接所需驱动的类路径。将映射为 Spark 属性 spark.driver.extraClassPath。",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "title": "Hive Metastore File Path",
+                  "type": "object",
+                  "properties": {
+                    "metastoreFilePath": {
+                      "title": "Hive Metastore File Path",
+                      "description": "本地 Metastore 数据文件路径，例如 /tmp/metastore.db。",
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "appName": {
+              "title": "Application Name",
+              "description": "pySpark 应用名称。",
+              "type": "string",
+              "default": "OpenMetadata"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["connection"]
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "StorageConfig",
+          "description": "DeltaLake 存储连接配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.services.connections.database.deltalake.StorageConfig",
+          "definitions": {
+            "localConfig": {
+              "title": "Local Config",
+              "description": "本地配置源，无需发送额外信息。",
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          "properties": {
+            "connection": {
+              "title": "DeltaLake Storage Configuration Source",
+              "description": "可用于获取文件的来源。",
+              "oneOf": [
+                {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "title": "S3Config",
+                  "description": "DataLake S3 bucket 将采集 bucket 中文件的元数据。",
+                  "type": "object",
+                  "javaType": "org.openmetadata.schema.services.connections.database.datalake.S3Config",
+                  "properties": {
+                    "securityConfig": {
+                      "title": "DataLake S3 Security Config",
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "description": "OpenMetadata 客户端安全配置。",
+                      "type": "object",
+                      "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+                      "properties": {
+                        "enabled": {
+                          "title": "Enable IAM Auth",
+                          "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+                          "type": "boolean",
+                          "default": false
+                        },
+                        "awsAccessKeyId": {
+                          "title": "AWS Access Key ID",
+                          "description": "AWS Access Key ID（访问密钥 ID）。",
+                          "type": "string"
+                        },
+                        "awsSecretAccessKey": {
+                          "title": "AWS Secret Access Key",
+                          "description": "AWS Secret Access Key（秘密访问密钥）。",
+                          "type": "string",
+                          "format": "password"
+                        },
+                        "awsRegion": {
+                          "title": "AWS Region",
+                          "description": "AWS 区域。",
+                          "type": "string"
+                        },
+                        "awsSessionToken": {
+                          "title": "AWS Session Token",
+                          "description": "AWS Session Token（会话令牌）。",
+                          "type": "string"
+                        },
+                        "endPointURL": {
+                          "title": "Endpoint URL",
+                          "description": "AWS 端点 URL。",
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "profileName": {
+                          "title": "Profile Name",
+                          "description": "与 boto 会话一起使用的配置文件名称。",
+                          "type": "string"
+                        },
+                        "assumeRoleArn": {
+                          "title": "Role Arn for Assume Role",
+                          "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+                          "type": "string"
+                        },
+                        "assumeRoleSessionName": {
+                          "title": "Role Session Name for Assume Role",
+                          "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+                          "type": "string",
+                          "default": "OpenMetadataSession"
+                        },
+                        "assumeRoleSourceIdentity": {
+                          "title": "Source Identity for Assume Role",
+                          "description": "Assume Role 的源身份。Assume Role 时可选。",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": ["awsRegion"]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "bucketName": {
+              "title": "Bucket Name",
+              "description": "数据源的 Bucket 名称。",
+              "type": "string",
+              "default": ""
+            },
+            "prefix": {
+              "title": "Prefix",
+              "description": "数据源前缀。",
+              "type": "string",
+              "default": ""
+            }
+          },
+          "additionalProperties": false,
+          "required": ["connection"]
+        }
+      ]
+    },
+    "databaseName": {
+      "title": "Database Name",
+      "description": "在 OpenMetadata 中为此数据库指定的可选名称。留空时将使用 default 作为数据库名。",
+      "type": "string"
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "description": "若使用 Metastore，将用于向 SparkSession 添加配置的键值对。",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "仅包含/排除匹配该模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsDBTExtraction": {
+      "description": "支持 DBT 提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["configSource"]
+}

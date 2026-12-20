@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AmundsenConnection",
+  "description": "Amundsen 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.metadata.AmundsenConnection",
+  "definitions": {
+    "amundsenType": {
+      "description": "Amundsen 服务类型。",
+      "type": "string",
+      "enum": ["Amundsen"],
+      "default": "Amundsen"
+    }
+  },
+  "properties": {
+    "type": {
+      "description": "服务类型。",
+      "default": "Amundsen",
+      "type": "string",
+      "enum": ["Amundsen"]
+    },
+    "username": {
+      "description": "连接 Amundsen Neo4j 的用户名。",
+      "type": "string"
+    },
+    "password": {
+      "description": "连接 Amundsen Neo4j 的密码。",
+      "type": "string",
+      "format": "password"
+    },
+    "hostPort": {
+      "expose": true,
+      "title": "Host and Port",
+      "description": "Amundsen Neo4j 连接的主机与端口，需使用 URI 格式，例如：`bolt://localhost:7687`。",
+      "type": "string",
+      "format": "uri"
+    },
+    "maxConnectionLifeTime": {
+      "description": "Amundsen Neo4j 连接的最大存活时间。",
+      "type": "integer",
+      "default": 50
+    },
+    "validateSSL": {
+      "description": "是否为 Amundsen Neo4j 连接启用 SSL 校验。",
+      "type": "boolean",
+      "default": false
+    },
+    "encrypted": {
+      "description": "是否为 Amundsen Neo4j 连接启用加密。",
+      "type": "boolean",
+      "default": false
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的 Schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["username", "password", "hostPort"],
+  "additionalProperties": false
+}

@@ -1,0 +1,221 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SalesforceConnection",
+  "description": "Salesforce 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.SalesforceConnection",
+  "definitions": {
+    "salesforceType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Salesforce"],
+      "default": "Salesforce"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Salesforce",
+      "type": "string",
+      "enum": ["Salesforce"]
+    },
+    "username": {
+      "title": "Username",
+      "description": "连接 Salesforce 的用户名。该用户应具有读取 Salesforce 中所有元数据的权限。",
+      "type": "string"
+    },
+    "password": {
+      "title": "Password",
+      "description": "连接 Salesforce 的密码。",
+      "type": "string",
+      "format": "password"
+    },
+    "securityToken": {
+      "title": "Security Token",
+      "description": "用于用户名/密码认证的 Salesforce Security Token。",
+      "type": "string",
+      "format": "password"
+    },
+    "consumerKey": {
+      "title": "Consumer Key",
+      "description": "用于 OAuth 2.0 认证的 Salesforce Consumer Key (Client ID)。从 Salesforce Connected App 配置中获取。OAuth 认证需与 Consumer Secret 一起提供。",
+      "type": "string"
+    },
+    "consumerSecret": {
+      "title": "Consumer Secret",
+      "description": "用于 OAuth 2.0 认证的 Salesforce Consumer Secret (Client Secret)。从 Salesforce Connected App 配置中获取。OAuth 认证需与 Consumer Key 一起提供。",
+      "type": "string",
+      "format": "password"
+    },
+    "organizationId": {
+      "title": "Salesforce Organization ID",
+      "description": "Salesforce Organization ID 是 Salesforce 身份的唯一标识符。",
+      "type": "string"
+    },
+    "sobjectNames": {
+      "title": "Object Names",
+      "description": "要采集的 Salesforce Object 名称列表。若指定，则仅获取这些对象。留空则获取所有对象（受 tableFilterPattern 约束）。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": null
+    },
+    "databaseName": {
+      "title": "Database Name",
+      "description": "在 OpenMetadata 中为此数据库指定的可选名称。留空时将使用 default 作为数据库名。",
+      "type": "string"
+    },
+    "salesforceApiVersion": {
+      "title": "Salesforce API Version",
+      "description": "Salesforce 实例的 API 版本。",
+      "type": "string",
+      "default": "42.0"
+    },
+    "salesforceDomain": {
+      "title": "Salesforce Domain",
+      "description": "Salesforce 实例的 Domain。",
+      "type": "string",
+      "default": "login"
+    },
+    "sslConfig": {
+      "title": "SSL Configuration",
+      "description": "SSL 配置详情。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Validate SSL Client Config",
+          "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "caCertificate": {
+              "title": "CA Certificate",
+              "description": "用于 SSL 验证的 CA 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslCertificate": {
+              "title": "SSL Certificate",
+              "description": "用于客户端认证的 SSL 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslKey": {
+              "title": "SSL Key",
+              "description": "与 SSL 证书关联的私钥。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            }
+          }
+        }
+      ]
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "仅包含/排除匹配该模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FivetranConnection",
+  "description": "Fivetran 元数据连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.pipeline.FivetranConnection",
+  "definitions": {
+    "FivetranType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Fivetran"],
+      "default": "Fivetran"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Fivetran",
+      "type": "string",
+      "enum": ["Fivetran"]
+    },
+    "apiKey": {
+      "title": "Fivetran API Key",
+      "description": "Fivetran 的 API Key。",
+      "type": "string"
+    },
+    "hostPort": {
+      "expose": true,
+      "title": "Host And Port",
+      "description": "流水线服务管理/UI URI。",
+      "type": "string",
+      "format": "uri",
+      "default": "https://api.fivetran.com"
+    },
+    "apiSecret": {
+      "title": "Fivetran API Secret",
+      "description": "Fivetran 的 API Secret。",
+      "type": "string",
+      "format": "password"
+    },
+    "limit": {
+      "title": "Fivetran API Limit",
+      "description": "Fivetran API 分页限制。",
+      "type": "integer",
+      "default": 1000
+    },
+    "pipelineFilterPattern": {
+      "description": "用于排除流水线的正则表达式。",
+      "title": "Default Pipeline Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["apiKey", "apiSecret"]
+}

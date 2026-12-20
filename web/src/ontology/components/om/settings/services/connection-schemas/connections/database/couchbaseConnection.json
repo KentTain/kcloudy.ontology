@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Couchbase Connection",
+  "description": "Couchbase 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.CouchbaseConnection",
+  "definitions": {
+    "couchbaseType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Couchbase"],
+      "default": "Couchbase"
+    },
+    "couchbaseScheme": {
+      "description": "Couchbase 驱动 scheme 选项。",
+      "type": "string",
+      "enum": ["couchbase"],
+      "default": "couchbase"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Couchbase",
+      "type": "string",
+      "enum": ["Couchbase"]
+    },
+    "scheme": {
+      "title": "Connection Scheme",
+      "description": "Couchbase 驱动 scheme 选项。",
+      "default": "couchbase",
+      "type": "string",
+      "enum": ["couchbase"]
+    },
+    "bucket": {
+      "title": "Connection Bucket",
+      "description": "Couchbase 连接 Bucket 选项。",
+      "type": "string"
+    },
+    "username": {
+      "title": "Username",
+      "description": "连接 Couchbase 的用户名。该用户应具有读取 Couchbase 中所有元数据的权限。",
+      "type": "string"
+    },
+    "password": {
+      "title": "Password",
+      "description": "连接 Couchbase 的密码。",
+      "type": "string",
+      "format": "password"
+    },
+    "hostport": {
+      "title": "Hostport",
+      "description": "Couchbase 服务的主机名。",
+      "type": "string"
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "仅包含/排除匹配该模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["hostport", "username", "password"]
+}

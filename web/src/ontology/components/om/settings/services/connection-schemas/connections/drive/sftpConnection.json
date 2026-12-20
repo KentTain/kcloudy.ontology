@@ -1,0 +1,228 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SftpConnection",
+  "description": "SFTP（安全文件传输协议）服务器连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.drive.SftpConnection",
+  "definitions": {
+    "sftpType": {
+      "description": "SFTP 服务类型。",
+      "type": "string",
+      "enum": ["Sftp"],
+      "default": "Sftp"
+    },
+    "basicAuth": {
+      "title": "Username/Password Authentication",
+      "description": "SFTP 用户名/密码认证。",
+      "type": "object",
+      "properties": {
+        "username": {
+          "title": "Username",
+          "description": "SFTP 用户名。",
+          "type": "string"
+        },
+        "password": {
+          "title": "Password",
+          "description": "SFTP 密码。",
+          "type": "string",
+          "format": "password"
+        }
+      },
+      "required": ["username", "password"],
+      "additionalProperties": false
+    },
+    "keyAuth": {
+      "title": "Private Key Authentication",
+      "description": "SFTP SSH 私钥认证。",
+      "type": "object",
+      "properties": {
+        "username": {
+          "title": "Username",
+          "description": "SFTP 用户名。",
+          "type": "string"
+        },
+        "privateKey": {
+          "title": "Private Key",
+          "description": "PEM 格式的 SSH 私钥内容。支持 RSA、Ed25519、ECDSA 和 DSS 密钥。",
+          "type": "string",
+          "format": "password"
+        },
+        "privateKeyPassphrase": {
+          "title": "Private Key Passphrase",
+          "description": "私钥口令（若私钥已加密）。",
+          "type": "string",
+          "format": "password"
+        }
+      },
+      "required": ["username", "privateKey"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Sftp",
+      "type": "string",
+      "enum": ["Sftp"]
+    },
+    "host": {
+      "title": "Host",
+      "description": "SFTP 服务器主机名或 IP 地址。",
+      "type": "string"
+    },
+    "port": {
+      "title": "Port",
+      "description": "SFTP 服务器端口号。",
+      "type": "integer",
+      "default": 22
+    },
+    "authType": {
+      "title": "Authentication Type",
+      "description": "认证方式：用户名/密码或 SSH 私钥。",
+      "oneOf": [
+        {
+          "title": "Username/Password Authentication",
+          "description": "SFTP 用户名和密码认证。",
+          "type": "object",
+          "properties": {
+            "username": {
+              "title": "Username",
+              "description": "SFTP 用户名。",
+              "type": "string"
+            },
+            "password": {
+              "title": "Password",
+              "description": "SFTP 密码。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "required": ["username", "password"],
+          "additionalProperties": false
+        },
+        {
+          "title": "Private Key Authentication",
+          "description": "SFTP SSH 私钥认证。",
+          "type": "object",
+          "properties": {
+            "username": {
+              "title": "Username",
+              "description": "SFTP 用户名。",
+              "type": "string"
+            },
+            "privateKey": {
+              "title": "Private Key",
+              "description": "PEM 格式的 SSH 私钥内容。支持 RSA、Ed25519、ECDSA 和 DSS 密钥。",
+              "type": "string",
+              "format": "password"
+            },
+            "privateKeyPassphrase": {
+              "title": "Private Key Passphrase",
+              "description": "私钥口令（若私钥已加密）。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "required": ["username", "privateKey"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "rootDirectories": {
+      "title": "Root Directories",
+      "description": "扫描文件和子目录的根目录列表。未指定时默认为用户主目录。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": ["/"]
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "directoryFilterPattern": {
+      "title": "Directory Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的目录的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "fileFilterPattern": {
+      "title": "File Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的文件的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "structuredDataFilesOnly": {
+      "title": "Structured Data Files Only",
+      "description": "启用后仅编目可提取 Schema 的结构化数据文件（CSV、TSV）。图片、PDF、视频等非结构化文件将被跳过。",
+      "type": "boolean",
+      "default": false
+    },
+    "extractSampleData": {
+      "title": "Extract Sample Data",
+      "description": "启用后从结构化文件（CSV、TSV）提取样本数据。默认关闭以避免性能开销。",
+      "type": "boolean",
+      "default": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["host", "authType"],
+  "additionalProperties": false
+}

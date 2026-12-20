@@ -1,0 +1,41 @@
+"""实体注册表（兼容壳）——实现已下沉 framework/entity/registry.py，保留原导入路径。"""
+
+from framework.entity.registry import (
+    ALL_CAPABILITIES,
+    CAPABILITY_ASYNC_DELETE,
+    CAPABILITY_BULK,
+    CAPABILITY_CSV,
+    CAPABILITY_FQN_OPS,
+    CAPABILITY_RESTORE,
+    CAPABILITY_SOCIAL,
+    DEFAULT_CAPABILITIES,
+    ENTITY_REGISTRY,
+    EntitySpec,
+    EntitySpecNotFoundError,
+    _COLLECTION_INDEX,
+    get_entity_spec,
+    get_spec_by_collection,
+    iter_entity_specs,
+    register_entity,
+    unregister_entity,
+)
+
+__all__ = [
+    "ALL_CAPABILITIES",
+    "CAPABILITY_ASYNC_DELETE",
+    "CAPABILITY_BULK",
+    "CAPABILITY_CSV",
+    "CAPABILITY_FQN_OPS",
+    "CAPABILITY_RESTORE",
+    "CAPABILITY_SOCIAL",
+    "DEFAULT_CAPABILITIES",
+    "ENTITY_REGISTRY",
+    "EntitySpec",
+    "EntitySpecNotFoundError",
+    "_COLLECTION_INDEX",
+    "get_entity_spec",
+    "get_spec_by_collection",
+    "iter_entity_specs",
+    "register_entity",
+    "unregister_entity",
+]

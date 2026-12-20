@@ -1,0 +1,324 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LookerConnection",
+  "description": "Looker 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.dashboard.LookerConnection",
+  "definitions": {
+    "lookerType": {
+      "description": "Looker 服务类型。",
+      "type": "string",
+      "enum": ["Looker"],
+      "default": "Looker"
+    },
+    "noGitCredentials": {
+      "title": "No Git Credentials",
+      "description": "不设置任何凭据。注意：提取 .lkml 视图及其血缘需要凭据。",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "localRepositoryPath": {
+      "title": "Local Path",
+      "type": "string",
+      "description": "从文件系统获取仓库的本地路径。",
+      "default": null
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Looker",
+      "type": "string",
+      "enum": ["Looker"]
+    },
+    "clientId": {
+      "title": "Client ID",
+      "description": "用户的 Client ID。该用户应具有读取 Looker 中所有元数据的权限。",
+      "type": "string"
+    },
+    "clientSecret": {
+      "title": "Client Secret",
+      "description": "用户的 Client Secret。",
+      "type": "string",
+      "format": "password"
+    },
+    "hostPort": {
+      "expose": true,
+      "title": "Host and Port",
+      "description": "Looker 实例 URL。",
+      "type": "string",
+      "format": "uri"
+    },
+    "gitCredentials": {
+      "title": "GitHub Credentials",
+      "description": "从仓库提取 .lkml 文件的凭据。获取完整血缘和定义需要此配置。",
+      "oneOf": [
+        {
+          "title": "No Git Credentials",
+          "description": "不设置任何凭据。注意：提取 .lkml 视图及其血缘时需要凭据。",
+          "type": "object",
+          "additionalProperties": false
+        },
+        {
+          "title": "Local Path",
+          "type": "string",
+          "description": "从文件系统获取仓库的本地路径。",
+          "default": null
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "GitHubCredentials",
+          "description": "GitHub 仓库凭据。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.GitHubCredentials",
+          "definitions": {
+            "githubType": {
+              "description": "GitHub 凭据类型。",
+              "type": "string",
+              "enum": ["GitHub"],
+              "default": "GitHub"
+            }
+          },
+          "properties": {
+            "type": {
+              "title": "Credentials Type",
+              "description": "凭据类型。",
+              "default": "GitHub",
+              "type": "string",
+              "enum": ["GitHub"]
+            },
+            "gitHostURL": {
+              "title": "Git Host URL",
+              "description": "GitHub 实例 URL。GitHub.com 请使用 https://github.com。",
+              "type": "string",
+              "format": "uri",
+              "default": "https://github.com"
+            },
+            "repositoryOwner": {
+              "title": "Repository Owner",
+              "description": "Git 仓库所有者（用户或组织）。例如 `https://github.com/open-metadata/OpenMetadata` 中所有者为 `open-metadata`。",
+              "type": "string"
+            },
+            "repositoryName": {
+              "title": "Repository Name",
+              "description": "Git 仓库名称。例如 `https://github.com/open-metadata/OpenMetadata` 中名称为 `OpenMetadata`。",
+              "type": "string"
+            },
+            "token": {
+              "title": "API Token",
+              "description": "用于调用 API 的令牌。私有仓库需要该令牌，也可避免触发 API 限流。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["repositoryOwner", "repositoryName"]
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "BitBucketCredentials",
+          "description": "BitBucket 仓库凭据。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.BitBucketCredentials",
+          "definitions": {
+            "bitbucketType": {
+              "description": "BitBucket 凭据类型。",
+              "type": "string",
+              "enum": ["BitBucket"],
+              "default": "BitBucket"
+            }
+          },
+          "properties": {
+            "type": {
+              "title": "Credentials Type",
+              "description": "凭据类型。",
+              "default": "BitBucket",
+              "type": "string",
+              "enum": ["BitBucket"]
+            },
+            "gitHostURL": {
+              "title": "Git Host URL",
+              "description": "BitBucket 实例 URL。BitBucket Cloud 请使用 https://bitbucket.org。",
+              "type": "string",
+              "format": "uri",
+              "default": "https://bitbucket.org"
+            },
+            "repositoryOwner": {
+              "title": "Repository Owner",
+              "description": "Git 仓库所有者（用户或组织）。例如 `https://github.com/open-metadata/OpenMetadata` 中所有者为 `open-metadata`。",
+              "type": "string"
+            },
+            "repositoryName": {
+              "title": "Repository Name",
+              "description": "Git 仓库名称。例如 `https://github.com/open-metadata/OpenMetadata` 中名称为 `OpenMetadata`。",
+              "type": "string"
+            },
+            "token": {
+              "title": "API Token",
+              "description": "用于调用 API 的令牌。私有仓库需要该令牌，也可避免触发 API 限流。",
+              "type": "string",
+              "format": "password"
+            },
+            "branch": {
+              "title": "Main Branch",
+              "description": "仓库的主要生产分支。例如 `main`。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["repositoryOwner", "repositoryName", "branch"]
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "GitlabCredentials",
+          "description": "Gitlab 仓库凭据。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.GitlabCredentials",
+          "definitions": {
+            "gitlabType": {
+              "description": "GitLab 凭据类型。",
+              "type": "string",
+              "enum": ["Gitlab"],
+              "default": "Gitlab"
+            }
+          },
+          "properties": {
+            "type": {
+              "title": "Credentials Type",
+              "description": "凭据类型。",
+              "default": "Gitlab",
+              "type": "string",
+              "enum": ["Gitlab"]
+            },
+            "gitHostURL": {
+              "title": "Git Host URL",
+              "description": "Gitlab 实例 URL。Gitlab.com 请使用 https://gitlab.com。",
+              "type": "string",
+              "format": "uri",
+              "default": "https://gitlab.com"
+            },
+            "repositoryOwner": {
+              "title": "Repository Owner",
+              "description": "Git 仓库所有者（用户或组织）。例如 `https://github.com/open-metadata/OpenMetadata` 中所有者为 `open-metadata`。",
+              "type": "string"
+            },
+            "repositoryName": {
+              "title": "Repository Name",
+              "description": "Git 仓库名称。例如 `https://github.com/open-metadata/OpenMetadata` 中名称为 `OpenMetadata`。",
+              "type": "string"
+            },
+            "token": {
+              "title": "API Token",
+              "description": "用于调用 API 的令牌。私有仓库需要该令牌，也可避免触发 API 限流。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["repositoryOwner", "repositoryName"]
+        }
+      ]
+    },
+    "dashboardFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 dashboard 的正则表达式。",
+      "title": "Default Dashboard Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "chartFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 chart 的正则表达式。",
+      "title": "Default Chart Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataModelFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 data model 的正则表达式。",
+      "title": "Default Data Model Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "projectFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 project 的正则表达式。",
+      "title": "Default Project Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["hostPort", "clientId", "clientSecret"]
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DagsterConnection",
+  "description": "Dagster 元数据数据库连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.pipeline.DagsterConnection",
+  "definitions": {
+    "DagsterType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Dagster"],
+      "default": "Dagster"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Dagster",
+      "type": "string",
+      "enum": ["Dagster"]
+    },
+    "host": {
+      "title": "Host",
+      "description": "Dagster 实例 URL。",
+      "type": "string",
+      "format": "uri"
+    },
+    "token": {
+      "title": "Token",
+      "description": "连接 Dagster Cloud 所需的 Token。",
+      "type": "string",
+      "format": "password"
+    },
+    "timeout": {
+      "title": "Time Out",
+      "description": "OpenMetadata 与 Dagster GraphQL API 之间的连接超时时间（秒）。",
+      "type": "integer",
+      "default": "1000"
+    },
+    "stripAssetKeyPrefixLength": {
+      "title": "Strip Asset Key Prefix Length",
+      "description": "在解析为表之前，从 asset key 路径中移除的前导段数。例如，若 asset key 遵循 'project/environment/schema/table' 模式，但只需 'schema/table'，则设置为 2。",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0
+    },
+    "pipelineFilterPattern": {
+      "description": "用于排除流水线的正则表达式。",
+      "title": "Default Pipeline Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["host"]
+}

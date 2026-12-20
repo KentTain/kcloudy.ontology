@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CustomMessagingConnection",
+  "description": "自定义消息服务连接配置，用于接入 OpenMetadata 尚不支持的源。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.messaging.CustomMessagingConnection",
+  "definitions": {
+    "customMessagingType": {
+      "title": "Service Type",
+      "description": "自定义消息服务类型。",
+      "type": "string",
+      "enum": ["CustomMessaging"],
+      "default": "CustomMessaging"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "自定义消息服务类型。",
+      "default": "CustomMessaging",
+      "type": "string",
+      "enum": ["CustomMessaging"]
+    },
+    "sourcePythonClass": {
+      "title": "Source Python Class Name",
+      "description": "采集工作流实例化时使用的 Source Python 类名。",
+      "type": "string"
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "topicFilterPattern": {
+      "description": "仅获取匹配该模式的主题的正则表达式。",
+      "title": "Default Topic Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": true,
+  "required": ["type"]
+}

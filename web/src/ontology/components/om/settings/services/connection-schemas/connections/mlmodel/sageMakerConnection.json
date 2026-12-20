@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SageMakerConnection",
+  "description": "SageMaker 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.mlmodel.SageMakerConnection",
+  "definitions": {
+    "sageMakerType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["SageMaker"],
+      "default": "SageMaker"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "SageMaker",
+      "type": "string",
+      "enum": ["SageMaker"]
+    },
+    "awsConfig": {
+      "title": "AWS Credentials Configuration",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "description": "AWS 凭据配置。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+      "properties": {
+        "enabled": {
+          "title": "Enable IAM Auth",
+          "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+          "type": "boolean",
+          "default": false
+        },
+        "awsAccessKeyId": {
+          "title": "AWS Access Key ID",
+          "description": "AWS Access Key ID（访问密钥 ID）。",
+          "type": "string"
+        },
+        "awsSecretAccessKey": {
+          "title": "AWS Secret Access Key",
+          "description": "AWS Secret Access Key（秘密访问密钥）。",
+          "type": "string",
+          "format": "password"
+        },
+        "awsRegion": {
+          "title": "AWS Region",
+          "description": "AWS 区域。",
+          "type": "string"
+        },
+        "awsSessionToken": {
+          "title": "AWS Session Token",
+          "description": "AWS Session Token（会话令牌）。",
+          "type": "string"
+        },
+        "endPointURL": {
+          "title": "Endpoint URL",
+          "description": "AWS 端点 URL。",
+          "type": "string",
+          "format": "uri"
+        },
+        "profileName": {
+          "title": "Profile Name",
+          "description": "与 boto 会话一起使用的配置文件名称。",
+          "type": "string"
+        },
+        "assumeRoleArn": {
+          "title": "Role Arn for Assume Role",
+          "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+          "type": "string"
+        },
+        "assumeRoleSessionName": {
+          "title": "Role Session Name for Assume Role",
+          "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+          "type": "string",
+          "default": "OpenMetadataSession"
+        },
+        "assumeRoleSourceIdentity": {
+          "title": "Source Identity for Assume Role",
+          "description": "Assume Role 的源身份。Assume Role 时可选。",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": ["awsRegion"]
+    },
+    "mlModelFilterPattern": {
+      "description": "仅获取名称匹配该模式的 ML 模型的正则表达式。",
+      "title": "Default ML Model Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["awsConfig"]
+}

@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AlationSinkConnection",
+  "description": "Alation Sink 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.metadata.AlationSinkConnection",
+  "definitions": {
+    "alationSinkType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["AlationSink"],
+      "default": "AlationSink"
+    },
+    "datasourceLinks": {
+      "title": "Datasource Links",
+      "description": "添加 Alation 数据源与 OpenMetadata 数据库服务之间的映射链接。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "properties": {
+    "type": {
+      "description": "服务类型。",
+      "default": "AlationSink",
+      "type": "string",
+      "enum": ["AlationSink"]
+    },
+    "hostPort": {
+      "description": "Alation 服务的主机与端口。",
+      "title": "Host and Port",
+      "type": "string",
+      "format": "uri",
+      "expose": true
+    },
+    "authType": {
+      "mask": true,
+      "title": "Authentication type for Alation",
+      "description": "连接 Alation 实例的认证方式。",
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "BasicAuth",
+          "description": "Basic Auth 凭据。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.BasicAuth",
+          "properties": {
+            "username": {
+              "title": "Username",
+              "description": "访问服务的用户名。",
+              "type": "string"
+            },
+            "password": {
+              "title": "Password",
+              "description": "访问服务的密码。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "required": ["username", "password"],
+          "additionalProperties": false
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "ApiAccessTokenAuth",
+          "description": "API 访问令牌认证凭据。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.ApiAccessTokenAuth",
+          "properties": {
+            "accessToken": {
+              "title": "Access Token",
+              "description": "API 访问令牌。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "required": ["accessToken"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "projectName": {
+      "title": "Project Name",
+      "description": "创建 refreshToken 时使用的项目名称，可任意填写。",
+      "type": "string",
+      "default": "AlationAPI"
+    },
+    "paginationLimit": {
+      "title": "Pagination Limit",
+      "description": "Alation API 分页时使用的每页条数上限。",
+      "type": "integer",
+      "default": 10
+    },
+    "datasourceLinks": {
+      "title": "Datasource Links",
+      "description": "添加 Alation 数据源与 OpenMetadata 数据库服务之间的映射链接。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "verifySSL": {
+      "default": "no-ssl",
+      "title": "Verify SSL",
+      "description": "客户端 SSL 校验。启用后请确保已配置 SSLConfig。",
+      "javaType": "org.openmetadata.schema.security.ssl.VerifySSL",
+      "type": "string",
+      "enum": ["no-ssl", "ignore", "validate"]
+    },
+    "sslConfig": {
+      "title": "SSL Config",
+      "description": "客户端 SSL 配置。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Validate SSL Client Config",
+          "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "caCertificate": {
+              "title": "CA Certificate",
+              "description": "用于 SSL 验证的 CA 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslCertificate": {
+              "title": "SSL Certificate",
+              "description": "用于客户端认证的 SSL 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslKey": {
+              "title": "SSL Key",
+              "description": "与 SSL 证书关联的私钥。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            }
+          }
+        }
+      ]
+    },
+    "connectionOptions": {
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的 Schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["hostPort", "authType"],
+  "additionalProperties": false
+}

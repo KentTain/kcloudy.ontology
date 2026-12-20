@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QuestDBConnection",
+  "description": "QuestDB 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.QuestDBConnection",
+  "definitions": {
+    "questDBType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["QuestDB"],
+      "default": "QuestDB"
+    },
+    "questDBScheme": {
+      "description": "SQLAlchemy 驱动 scheme 选项。",
+      "type": "string",
+      "enum": ["postgresql+psycopg2"],
+      "default": "postgresql+psycopg2"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "QuestDB",
+      "type": "string",
+      "enum": ["QuestDB"]
+    },
+    "scheme": {
+      "title": "Connection Scheme",
+      "description": "SQLAlchemy 驱动 scheme 选项。",
+      "default": "postgresql+psycopg2",
+      "type": "string",
+      "enum": ["postgresql+psycopg2"]
+    },
+    "username": {
+      "title": "Username",
+      "description": "连接 QuestDB 的用户名。",
+      "type": "string"
+    },
+    "authType": {
+      "title": "Auth Configuration Type",
+      "description": "选择认证配置类型。",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Basic Auth",
+          "description": "通用数据库连接配置。",
+          "javaType": "org.openmetadata.schema.services.connections.database.common.basicAuth",
+          "type": "object",
+          "properties": {
+            "password": {
+              "title": "Password",
+              "description": "连接源服务的密码。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "hostPort": {
+      "title": "Host and Port",
+      "description": "QuestDB 服务的主机和端口（默认 PostgreSQL wire protocol 端口为 8812）。",
+      "type": "string"
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsViewLineageExtraction": {
+      "description": "支持 View Lineage 提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["username", "authType", "hostPort"]
+}

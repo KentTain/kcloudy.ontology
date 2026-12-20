@@ -1,0 +1,258 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TableauConnection",
+  "description": "Tableau 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.dashboard.TableauConnection",
+  "definitions": {
+    "tableauType": {
+      "description": "Tableau 服务类型。",
+      "type": "string",
+      "enum": ["Tableau"],
+      "default": "Tableau"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Tableau",
+      "type": "string",
+      "enum": ["Tableau"]
+    },
+    "hostPort": {
+      "expose": true,
+      "title": "Host and Port",
+      "description": "Tableau Server 地址。",
+      "type": "string",
+      "format": "uri"
+    },
+    "authType": {
+      "mask": true,
+      "title": "Authentication type for Tableau",
+      "description": "Tableau 实例的认证方式",
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "BasicAuth",
+          "description": "Basic Auth 凭据。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.BasicAuth",
+          "properties": {
+            "username": {
+              "title": "Username",
+              "description": "访问服务的用户名。",
+              "type": "string"
+            },
+            "password": {
+              "title": "Password",
+              "description": "访问服务的密码。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "required": ["username", "password"],
+          "additionalProperties": false
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "AccessTokenAuth",
+          "description": "访问令牌认证凭据。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.AccessTokenAuth",
+          "properties": {
+            "personalAccessTokenName": {
+              "title": "Personal Access Token",
+              "description": "个人访问令牌名称。",
+              "type": "string"
+            },
+            "personalAccessTokenSecret": {
+              "title": "Personal Access Token Secret",
+              "description": "个人访问令牌密钥。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "required": ["personalAccessTokenName", "personalAccessTokenSecret"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "siteName": {
+      "title": "Site Name",
+      "description": "Tableau Site 名称。",
+      "type": "string",
+      "default": null
+    },
+    "paginationLimit": {
+      "title": "Pagination Limit",
+      "description": "查询 Tableau 元数据 API 获取数据源时使用的分页限制",
+      "type": "integer",
+      "default": 10
+    },
+    "apiVersion": {
+      "title": "API Version",
+      "description": "Tableau API 版本。未提供时，将使用 Tableau Server 的版本。",
+      "type": "string",
+      "default": null
+    },
+    "proxyURL": {
+      "expose": true,
+      "title": "Proxy URL",
+      "description": "Tableau Server 的 Proxy URL。未提供时将使用 hostPort。用于生成 Dashboard 和 Chart URL。",
+      "type": "string",
+      "format": "uri",
+      "default": null
+    },
+    "verifySSL": {
+      "default": "no-ssl",
+      "title": "Verify SSL",
+      "description": "客户端 SSL 校验。启用后请确保已配置 SSLConfig。",
+      "javaType": "org.openmetadata.schema.security.ssl.VerifySSL",
+      "type": "string",
+      "enum": ["no-ssl", "ignore", "validate"]
+    },
+    "sslConfig": {
+      "title": "SSL Config",
+      "description": "客户端 SSL 配置。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Validate SSL Client Config",
+          "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "caCertificate": {
+              "title": "CA Certificate",
+              "description": "用于 SSL 验证的 CA 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslCertificate": {
+              "title": "SSL Certificate",
+              "description": "用于客户端认证的 SSL 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslKey": {
+              "title": "SSL Key",
+              "description": "与 SSL 证书关联的私钥。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            }
+          }
+        }
+      ]
+    },
+    "dashboardFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 dashboard 的正则表达式。",
+      "title": "Default Dashboard Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "chartFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 chart 的正则表达式。",
+      "title": "Default Chart Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataModelFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 data model 的正则表达式。",
+      "title": "Default Data Model Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "projectFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 project 的正则表达式。",
+      "title": "Default Project Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["hostPort"]
+}

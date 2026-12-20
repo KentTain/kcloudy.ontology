@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HexConnection",
+  "description": "Hex 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.dashboard.HexConnection",
+  "definitions": {
+    "hexType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Hex"],
+      "default": "Hex"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Hex",
+      "type": "string",
+      "enum": ["Hex"]
+    },
+    "hostPort": {
+      "expose": true,
+      "title": "Host and Port",
+      "description": "Hex API URL。Hex.tech 云服务请使用 https://app.hex.tech",
+      "type": "string",
+      "format": "uri",
+      "default": "https://app.hex.tech"
+    },
+    "tokenType": {
+      "title": "Token Type",
+      "description": "用于认证的 Token 类型",
+      "type": "string",
+      "enum": ["personal", "workspace"],
+      "default": "personal"
+    },
+    "token": {
+      "title": "API Token",
+      "description": "用于认证的 Hex API Token。可以是 personal 或 workspace token。",
+      "type": "string",
+      "format": "password"
+    },
+    "includeTags": {
+      "title": "Include Categories and status as Tags",
+      "description": "是否将 Hex project 分类导入为 OpenMetadata 标签",
+      "type": "boolean",
+      "default": true
+    },
+    "dashboardFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 dashboard 的正则表达式。",
+      "title": "Default Dashboard Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["hostPort", "token"]
+}

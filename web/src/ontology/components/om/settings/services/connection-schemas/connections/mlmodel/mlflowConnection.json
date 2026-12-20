@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MlflowConnection",
+  "description": "MlFlow 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.mlmodel.MlflowConnection",
+  "definitions": {
+    "mlflowType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Mlflow"],
+      "default": "Mlflow"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Mlflow",
+      "type": "string",
+      "enum": ["Mlflow"]
+    },
+    "trackingUri": {
+      "title": "Tracking URI",
+      "description": "Mlflow 实验跟踪 URI，例如：http://localhost:5000。",
+      "type": "string"
+    },
+    "registryUri": {
+      "title": "Registry URI",
+      "description": "Mlflow 模型注册后端，例如：mysql+pymysql://mlflow:password@localhost:3307/experiments。",
+      "type": "string"
+    },
+    "mlModelFilterPattern": {
+      "description": "仅获取名称匹配该模式的 ML 模型的正则表达式。",
+      "title": "Default ML Model Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["trackingUri", "registryUri"]
+}

@@ -1,0 +1,265 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RestConnection",
+  "description": "REST 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.api.RestConnection",
+  "definitions": {
+    "restType": {
+      "description": "REST API 类型。",
+      "type": "string",
+      "enum": ["Rest"],
+      "default": "Rest"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "REST API Type",
+      "description": "REST API 类型。",
+      "default": "Rest",
+      "type": "string",
+      "enum": ["Rest"]
+    },
+    "openAPISchemaConnection": {
+      "title": "OpenAPI Schema Connection",
+      "description": "OpenAPI Schema 源配置。必须提供 URL 或文件路径之一。",
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "OpenAPISchemaURL",
+          "description": "OpenAPI Schema URL 连接配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.services.connections.api.OpenAPISchemaURL",
+          "properties": {
+            "openAPISchemaURL": {
+              "expose": true,
+              "title": "OpenAPI Schema URL",
+              "description": "OpenAPI Schema 的 URL。",
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": ["openAPISchemaURL"],
+          "additionalProperties": false
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "OpenAPISchemaFilePath",
+          "description": "OpenAPI Schema 文件路径连接配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.services.connections.api.OpenAPISchemaFilePath",
+          "properties": {
+            "openAPISchemaFilePath": {
+              "expose": true,
+              "title": "OpenAPI Schema File Path",
+              "description": "本地 OpenAPI schema 文件路径。",
+              "type": "string"
+            }
+          },
+          "required": ["openAPISchemaFilePath"],
+          "additionalProperties": false
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "OpenAPISchemaS3",
+          "description": "OpenAPI Schema S3 连接配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.services.connections.api.OpenAPISchemaS3",
+          "properties": {
+            "openAPISchemaS3URL": {
+              "expose": true,
+              "title": "OpenAPI Schema S3 URL",
+              "description": "OpenAPI Schema 文件的 S3 URL（JSON 或 YAML）。示例：https://bucket-name.s3.amazonaws.com/path/to/openapi_schema.json",
+              "type": "string",
+              "format": "uri"
+            },
+            "awsCredentials": {
+              "title": "AWS Credentials",
+              "description": "访问 S3 文件所需的 AWS 凭据。",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+              "properties": {
+                "enabled": {
+                  "title": "Enable IAM Auth",
+                  "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+                  "type": "boolean",
+                  "default": false
+                },
+                "awsAccessKeyId": {
+                  "title": "AWS Access Key ID",
+                  "description": "AWS Access Key ID（访问密钥 ID）。",
+                  "type": "string"
+                },
+                "awsSecretAccessKey": {
+                  "title": "AWS Secret Access Key",
+                  "description": "AWS Secret Access Key（秘密访问密钥）。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "awsRegion": {
+                  "title": "AWS Region",
+                  "description": "AWS 区域。",
+                  "type": "string"
+                },
+                "awsSessionToken": {
+                  "title": "AWS Session Token",
+                  "description": "AWS Session Token（会话令牌）。",
+                  "type": "string"
+                },
+                "endPointURL": {
+                  "title": "Endpoint URL",
+                  "description": "AWS 端点 URL。",
+                  "type": "string",
+                  "format": "uri"
+                },
+                "profileName": {
+                  "title": "Profile Name",
+                  "description": "与 boto 会话一起使用的配置文件名称。",
+                  "type": "string"
+                },
+                "assumeRoleArn": {
+                  "title": "Role Arn for Assume Role",
+                  "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+                  "type": "string"
+                },
+                "assumeRoleSessionName": {
+                  "title": "Role Session Name for Assume Role",
+                  "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+                  "type": "string",
+                  "default": "OpenMetadataSession"
+                },
+                "assumeRoleSourceIdentity": {
+                  "title": "Source Identity for Assume Role",
+                  "description": "Assume Role 的源身份。Assume Role 时可选。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": ["awsRegion"]
+            }
+          },
+          "required": ["openAPISchemaS3URL", "awsCredentials"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "token": {
+      "title": "Token",
+      "description": "用于连接 OpenAPI Schema 的生成 Token。",
+      "type": "string",
+      "format": "password"
+    },
+    "docURL": {
+      "expose": true,
+      "title": "docURL",
+      "description": "Schema 的文档 URL。",
+      "type": "string",
+      "format": "uri"
+    },
+    "apiCollectionFilterPattern": {
+      "description": "仅获取名称匹配该模式的 API 集合的正则表达式。",
+      "title": "Default API Collection Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "apiEndpointFilterPattern": {
+      "description": "仅获取名称匹配该模式的 API 端点的正则表达式。",
+      "title": "Default API Endpoint Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "verifySSL": {
+      "description": "客户端 SSL 验证。启用时请确保已配置 SSLConfig。",
+      "default": "no-ssl",
+      "title": "Verify SSL",
+      "javaType": "org.openmetadata.schema.security.ssl.VerifySSL",
+      "type": "string",
+      "enum": ["no-ssl", "ignore", "validate"]
+    },
+    "sslConfig": {
+      "title": "SSL Config",
+      "description": "客户端 SSL 配置。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Validate SSL Client Config",
+          "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "caCertificate": {
+              "title": "CA Certificate",
+              "description": "用于 SSL 验证的 CA 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslCertificate": {
+              "title": "SSL Certificate",
+              "description": "用于客户端认证的 SSL 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslKey": {
+              "title": "SSL Key",
+              "description": "与 SSL 证书关联的私钥。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            }
+          }
+        }
+      ]
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["openAPISchemaConnection"]
+}

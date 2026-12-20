@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CustomSearchConnection",
+  "description": "自定义搜索服务连接，用于构建 OpenMetadata 尚未原生支持的数据源。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.search.CustomSearchConnection",
+  "definitions": {
+    "customSearchType": {
+      "title": "Service Type",
+      "description": "自定义搜索服务类型。",
+      "type": "string",
+      "enum": ["CustomSearch"],
+      "default": "CustomSearch"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "自定义搜索服务类型。",
+      "default": "CustomSearch",
+      "type": "string",
+      "enum": ["CustomSearch"]
+    },
+    "sourcePythonClass": {
+      "title": "Source Python Class Name",
+      "description": "摄取工作流实例化时使用的 Python 源类名。",
+      "type": "string"
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "searchIndexFilterPattern": {
+      "title": "Default Search Index Filter Pattern",
+      "description": "用于仅获取匹配模式的搜索索引的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": true,
+  "required": ["type"]
+}

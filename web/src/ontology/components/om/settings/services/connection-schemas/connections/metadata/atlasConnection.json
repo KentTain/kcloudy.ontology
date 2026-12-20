@@ -1,0 +1,152 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AtlasConnection",
+  "description": "Apache Atlas 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.metadata.AtlasConnection",
+  "definitions": {
+    "atlasType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Atlas"],
+      "default": "Atlas"
+    }
+  },
+  "properties": {
+    "type": {
+      "description": "服务类型。",
+      "default": "Atlas",
+      "type": "string",
+      "enum": ["Atlas"]
+    },
+    "username": {
+      "description": "连接 Atlas 的用户名。该用户应具备读取 Atlas 中全部元数据的权限。",
+      "type": "string"
+    },
+    "password": {
+      "description": "连接 Atlas 的密码。",
+      "type": "string",
+      "format": "password"
+    },
+    "hostPort": {
+      "description": "Atlas 服务的主机与端口。",
+      "title": "Host and Port",
+      "type": "string",
+      "format": "uri",
+      "expose": true
+    },
+    "databaseServiceName": {
+      "description": "数据源的服务类型。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "messagingServiceName": {
+      "description": "消息源的服务类型。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entity_type": {
+      "title": "Entity Type",
+      "description": "Atlas 中可用的实体类型名称。",
+      "type": "string"
+    },
+    "connectionOptions": {
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的 Schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "用于仅包含/排除匹配模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["entity_type", "username", "password"],
+  "additionalProperties": false
+}

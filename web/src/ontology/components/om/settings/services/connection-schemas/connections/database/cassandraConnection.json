@@ -1,0 +1,234 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CassandraConnection",
+  "description": "Cassandra 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.CassandraConnection",
+  "definitions": {
+    "cassandraType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Cassandra"],
+      "default": "Cassandra"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Cassandra",
+      "type": "string",
+      "enum": ["Cassandra"]
+    },
+    "username": {
+      "title": "Username",
+      "description": "连接 Cassandra 的用户名。该用户应具有读取 Cassandra 中所有元数据的权限。",
+      "type": "string"
+    },
+    "authType": {
+      "title": "Auth Configuration Type",
+      "description": "选择认证配置类型。",
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Basic Auth",
+          "description": "通用数据库连接配置。",
+          "javaType": "org.openmetadata.schema.services.connections.database.common.basicAuth",
+          "type": "object",
+          "properties": {
+            "password": {
+              "title": "Password",
+              "description": "连接源服务的密码。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Cloud Config",
+          "description": "连接云端 DataStax Astra DB 的配置。",
+          "javaType": "org.openmetadata.schema.services.connections.database.cassandra.CloudConfig",
+          "type": "object",
+          "properties": {
+            "cloudConfig": {
+              "title": "DataStax Astra DB Configuration",
+              "description": "用于连接云端 DataStax Astra DB 的配置。",
+              "type": "object",
+              "properties": {
+                "connectTimeout": {
+                  "title": "Connect Timeout",
+                  "description": "建立 Cassandra 新连接的超时时间，单位为秒。",
+                  "type": "integer"
+                },
+                "requestTimeout": {
+                  "title": "Request Timeout",
+                  "description": "单个 Cassandra 请求的超时时间（秒）。",
+                  "type": "integer"
+                },
+                "token": {
+                  "title": "Token",
+                  "description": "用于认证的 Astra DB 应用令牌。",
+                  "type": "string"
+                },
+                "secureConnectBundle": {
+                  "title": "Secure Connect Bundle",
+                  "description": "用于安全连接 DataStax Astra DB 的 Secure Connect Bundle（.zip）文件路径。",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "hostPort": {
+      "title": "Host and Port",
+      "description": "使用 `cassandra` 连接 scheme 时 Cassandra 服务的主机和端口。使用 `cassandra+srv` scheme 时仅需主机。",
+      "type": "string"
+    },
+    "databaseName": {
+      "title": "Database Name",
+      "description": "在 OpenMetadata 中为此数据库指定的可选名称。留空时将使用 default 作为数据库名。",
+      "type": "string"
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "sslMode": {
+      "title": "SSL Mode",
+      "description": "连接数据库的 SSL 模式。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLMode",
+      "enum": ["disable", "allow", "prefer", "require", "verify-ca", "verify-full"],
+      "default": "disable"
+    },
+    "sslConfig": {
+      "title": "SSL Configuration",
+      "description": "客户端 SSL 配置。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Validate SSL Client Config",
+          "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "caCertificate": {
+              "title": "CA Certificate",
+              "description": "用于 SSL 验证的 CA 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslCertificate": {
+              "title": "SSL Certificate",
+              "description": "用于客户端认证的 SSL 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslKey": {
+              "title": "SSL Key",
+              "description": "与 SSL 证书关联的私钥。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            }
+          }
+        }
+      ]
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "仅包含/排除匹配该模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DremioConnection",
+  "description": "Dremio 连接配置，支持 Dremio Cloud (SaaS) 和 Dremio Software（自托管）。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.DremioConnection",
+  "definitions": {
+    "dremioType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Dremio"],
+      "default": "Dremio"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Dremio",
+      "type": "string",
+      "enum": ["Dremio"]
+    },
+    "authType": {
+      "title": "Authentication Type",
+      "description": "选择 Dremio Cloud (SaaS) 或 Dremio Software（自托管）认证方式。",
+      "oneOf": [
+        {
+          "title": "Dremio Cloud",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "description": "使用个人访问令牌（PAT）连接 Dremio Cloud 的认证配置。Dremio Cloud 是完全托管的 SaaS 平台。",
+          "javaType": "org.openmetadata.schema.services.connections.database.dremio.CloudAuth",
+          "type": "object",
+          "properties": {
+            "region": {
+              "title": "Cloud Region",
+              "description": "组织所在的 Dremio Cloud 区域。美国区域请选择 'US'，欧洲区域请选择 'EU'。",
+              "type": "string",
+              "enum": ["US", "EU"],
+              "default": "US"
+            },
+            "personalAccessToken": {
+              "title": "Personal Access Token (PAT)",
+              "description": "用于 Dremio Cloud 认证的个人访问令牌。可在 Dremio Cloud 账号设置的 Settings -> Personal Access Tokens 中生成。",
+              "type": "string",
+              "format": "password"
+            },
+            "projectId": {
+              "title": "Project ID",
+              "description": "Dremio Cloud 项目 ID（必填）。可在 Dremio Cloud 项目 URL 或项目设置中找到该唯一标识符。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["region", "personalAccessToken", "projectId"]
+        },
+        {
+          "title": "Dremio Software",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "description": "使用用户名和密码连接自托管 Dremio Software 的认证配置。Dremio Software 部署在本地或你自己的云基础设施中。",
+          "javaType": "org.openmetadata.schema.services.connections.database.dremio.SoftwareAuth",
+          "type": "object",
+          "properties": {
+            "hostPort": {
+              "title": "Host and Port",
+              "description": "自托管 Dremio Software 实例的 URL，包含协议和端口（例如 http://localhost:9047 或 https://dremio.example.com:9047）。",
+              "type": "string"
+            },
+            "username": {
+              "title": "Username",
+              "description": "用于 Dremio Software 认证的用户名。该用户应具备访问元数据的适当权限。",
+              "type": "string"
+            },
+            "password": {
+              "title": "Password",
+              "description": "Dremio Software 用户账号密码。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["hostPort", "username", "password"]
+        }
+      ]
+    },
+    "database": {
+      "title": "Namespace",
+      "description": "可选：将元数据采集限制在特定 namespace（source/space）内。留空时将采集所有 namespace。",
+      "type": "string"
+    },
+    "schemaFilterPattern": {
+      "title": "Folder Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 folder 的正则表达式。在 Dremio Cloud 中，folder 映射为 schema。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Namespace Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 namespace（source/space）的正则表达式。在 Dremio Cloud 中，namespace 映射为 database。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsUsageExtraction": {
+      "description": "支持使用情况提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsLineageExtraction": {
+      "description": "支持血缘提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsDatabase": {
+      "title": "Supports Database",
+      "description": "源服务在其层级结构中支持 database 概念",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["authType"]
+}

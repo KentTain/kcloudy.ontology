@@ -1,0 +1,252 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OpenSearchConnection",
+  "description": "OpenSearch 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.search.OpenSearchConnection",
+  "definitions": {
+    "openSearchType": {
+      "description": "OpenSearch 服务类型。",
+      "type": "string",
+      "enum": ["OpenSearch"],
+      "default": "OpenSearch"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "OpenSearch Type",
+      "description": "OpenSearch 类型。",
+      "default": "OpenSearch",
+      "type": "string",
+      "enum": ["OpenSearch"]
+    },
+    "hostPort": {
+      "title": "Host and Port",
+      "description": "OpenSearch 服务的主机与端口。",
+      "type": "string",
+      "format": "uri"
+    },
+    "authType": {
+      "title": "Auth Configuration Type",
+      "description": "选择认证配置类型。",
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Basic Authentication",
+          "description": "ElasticSearch 的 Basic Auth 配置。",
+          "javaType": "org.openmetadata.schema.services.connections.search.elasticSearch.ESBasicAuth",
+          "type": "object",
+          "properties": {
+            "username": {
+              "title": "Username",
+              "description": "Elastic Search 登录用户名。",
+              "type": "string"
+            },
+            "password": {
+              "title": "Password",
+              "description": "Elastic Search 登录密码。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "AWSCredentials",
+          "description": "AWS 凭据配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+          "properties": {
+            "enabled": {
+              "title": "Enable IAM Auth",
+              "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+              "type": "boolean",
+              "default": false
+            },
+            "awsAccessKeyId": {
+              "title": "AWS Access Key ID",
+              "description": "AWS Access Key ID（访问密钥 ID）。",
+              "type": "string"
+            },
+            "awsSecretAccessKey": {
+              "title": "AWS Secret Access Key",
+              "description": "AWS Secret Access Key（秘密访问密钥）。",
+              "type": "string",
+              "format": "password"
+            },
+            "awsRegion": {
+              "title": "AWS Region",
+              "description": "AWS 区域。",
+              "type": "string"
+            },
+            "awsSessionToken": {
+              "title": "AWS Session Token",
+              "description": "AWS Session Token（会话令牌）。",
+              "type": "string"
+            },
+            "endPointURL": {
+              "title": "Endpoint URL",
+              "description": "AWS 端点 URL。",
+              "type": "string",
+              "format": "uri"
+            },
+            "profileName": {
+              "title": "Profile Name",
+              "description": "与 boto 会话一起使用的配置文件名称。",
+              "type": "string"
+            },
+            "assumeRoleArn": {
+              "title": "Role Arn for Assume Role",
+              "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+              "type": "string"
+            },
+            "assumeRoleSessionName": {
+              "title": "Role Session Name for Assume Role",
+              "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+              "type": "string",
+              "default": "OpenMetadataSession"
+            },
+            "assumeRoleSourceIdentity": {
+              "title": "Source Identity for Assume Role",
+              "description": "Assume Role 的源身份。Assume Role 时可选。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["awsRegion"]
+        }
+      ]
+    },
+    "verifySSL": {
+      "default": "no-ssl",
+      "title": "Verify SSL",
+      "description": "客户端 SSL 校验。启用后请确保已配置 SSLConfig。",
+      "javaType": "org.openmetadata.schema.security.ssl.VerifySSL",
+      "type": "string",
+      "enum": ["no-ssl", "ignore", "validate"]
+    },
+    "sslConfig": {
+      "title": "SSL Config",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "description": "SSL 配置。",
+      "javaType": "org.openmetadata.schema.services.common.SSLConfig",
+      "type": "object",
+      "properties": {
+        "certificates": {
+          "type": "object",
+          "title": "SSL Certificates",
+          "description": "SSL 证书。",
+          "oneOf": [
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "title": "SSL Certificates By Path",
+              "description": "通过路径配置 SSL 证书。",
+              "javaType": "org.openmetadata.schema.services.common.SSLCertPaths",
+              "type": "object",
+              "properties": {
+                "caCertPath": {
+                  "title": "CA Certificate Path",
+                  "description": "CA 证书路径。",
+                  "type": "string"
+                },
+                "clientCertPath": {
+                  "title": "Client Certificate Path",
+                  "description": "客户端证书路径。",
+                  "type": "string"
+                },
+                "privateKeyPath": {
+                  "title": "Private Key Path",
+                  "description": "私钥路径。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "title": "SSL Certificates By Values",
+              "description": "通过值配置 SSL 证书。",
+              "javaType": "org.openmetadata.schema.services.common.SSLCertValues",
+              "type": "object",
+              "properties": {
+                "caCertValue": {
+                  "title": "CA Certificate Value",
+                  "description": "CA 证书值。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "clientCertValue": {
+                  "title": "Client Certificate Value",
+                  "description": "客户端证书值。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "privateKeyValue": {
+                  "title": "Private Key Value",
+                  "description": "私钥值。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "stagingDir": {
+                  "title": "Staging Directory Path",
+                  "description": "暂存目录路径。",
+                  "type": "string",
+                  "default": "/tmp/openmetadata-certs"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      }
+    },
+    "connectionTimeoutSecs": {
+      "title": "Connection Timeout in Seconds",
+      "description": "连接超时时间（秒）。",
+      "type": "integer",
+      "default": 30
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "searchIndexFilterPattern": {
+      "title": "Default Search Index Filter Pattern",
+      "description": "用于仅获取匹配模式的搜索索引的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false
+}

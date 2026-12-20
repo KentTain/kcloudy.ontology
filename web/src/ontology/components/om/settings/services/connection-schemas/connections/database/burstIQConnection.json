@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BurstIQConnection",
+  "description": "BurstIQ LifeGraph 数据库连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.BurstIQConnection",
+  "definitions": {
+    "burstIQType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["BurstIQ"],
+      "default": "BurstIQ"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "BurstIQ",
+      "type": "string",
+      "enum": ["BurstIQ"]
+    },
+    "username": {
+      "title": "Username",
+      "description": "连接 BurstIQ 的用户名。该用户应具有读取 BurstIQ LifeGraph 中所有元数据的权限。",
+      "type": "string"
+    },
+    "password": {
+      "title": "Password",
+      "description": "连接 BurstIQ 的密码。",
+      "type": "string",
+      "format": "password"
+    },
+    "realmName": {
+      "title": "Realm Name",
+      "description": "BurstIQ Keycloak realm 名称（例如 https://auth.burstiq.com/realms/ems 中的 'ems'）。",
+      "type": "string"
+    },
+    "biqSdzName": {
+      "title": "BurstIQ SDZ Name",
+      "description": "用于 API 请求的 BurstIQ Secure Data Zone (SDZ) 名称。",
+      "type": "string"
+    },
+    "biqCustomerName": {
+      "title": "BurstIQ Customer Name",
+      "description": "用于 API 请求的 BurstIQ 客户名称。",
+      "type": "string"
+    },
+    "biqSystemWalletId": {
+      "title": "BurstIQ System Wallet ID",
+      "description": "作为 biq_system_wallet_id 请求头发送的 BurstIQ system wallet ID。Profiler 数据访问需要此字段。",
+      "type": "string"
+    },
+    "tableFilterPattern": {
+      "title": "Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 dictionary（表）的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsLineageExtraction": {
+      "title": "Supports Lineage Extraction",
+      "description": "支持血缘提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsProfiler": {
+      "title": "Supports Profiler",
+      "description": "支持 Profiler",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["username", "password", "realmName", "biqSdzName", "biqCustomerName"]
+}

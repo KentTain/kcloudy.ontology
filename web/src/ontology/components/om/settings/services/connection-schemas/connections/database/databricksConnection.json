@@ -1,0 +1,402 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DatabricksConnection",
+  "description": "Databricks 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.DatabricksConnection",
+  "definitions": {
+    "databricksType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["Databricks"],
+      "default": "Databricks"
+    },
+    "databricksScheme": {
+      "description": "SQLAlchemy 驱动 scheme 选项。",
+      "type": "string",
+      "enum": ["databricks"],
+      "default": "databricks"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Databricks",
+      "type": "string",
+      "enum": ["Databricks"]
+    },
+    "scheme": {
+      "title": "Connection Scheme",
+      "description": "SQLAlchemy 驱动 scheme 选项。",
+      "default": "databricks",
+      "type": "string",
+      "enum": ["databricks"]
+    },
+    "hostPort": {
+      "title": "Host and Port",
+      "description": "Databricks 服务的主机和端口。",
+      "type": "string"
+    },
+    "authType": {
+      "title": "Authentication Type",
+      "description": "选择 Databricks 的不同认证类型。",
+      "oneOf": [
+        {
+          "title": "Personal Access Token",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "description": "Databricks 个人访问令牌认证。",
+          "javaType": "org.openmetadata.schema.services.connections.database.databricks.PersonalAccessToken",
+          "type": "object",
+          "properties": {
+            "token": {
+              "title": "Token",
+              "description": "用于 Databricks 工作区认证的个人访问令牌。该令牌可在 Databricks 工作区的 User Settings -> Developer -> Access Tokens 中创建。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["token"]
+        },
+        {
+          "title": "Databricks OAuth",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "description": "使用 Databricks 服务主体凭据进行 OAuth2 机器到机器认证。",
+          "javaType": "org.openmetadata.schema.services.connections.database.databricks.DatabricksOAuth",
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "title": "Client ID",
+              "description": "在 Databricks Account Console 中创建的服务主体应用 ID，用于 OAuth 机器到机器认证。",
+              "type": "string"
+            },
+            "clientSecret": {
+              "title": "Client Secret",
+              "description": "在 Databricks Account Console 中为服务主体生成的 OAuth Secret，用于安全的 OAuth2 认证。",
+              "type": "string",
+              "format": "password"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["clientId", "clientSecret"]
+        },
+        {
+          "title": "Azure AD Setup",
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "description": "使用服务主体对 Azure Databricks 工作区进行 Azure Active Directory 认证。",
+          "javaType": "org.openmetadata.schema.services.connections.database.databricks.AzureADSetup",
+          "type": "object",
+          "properties": {
+            "azureClientId": {
+              "title": "Azure Client ID",
+              "description": "在 Azure Active Directory 中注册的 Azure Service Principal 应用程序（客户端）ID。",
+              "type": "string"
+            },
+            "azureClientSecret": {
+              "title": "Azure Client Secret",
+              "description": "在 Azure AD 中创建的 Azure Service Principal 客户端密钥，用于认证。",
+              "type": "string",
+              "format": "password"
+            },
+            "azureTenantId": {
+              "title": "Azure Tenant ID",
+              "description": "Service Principal 注册的 Azure Active Directory 租户 ID。",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["azureClientId", "azureClientSecret", "azureTenantId"]
+        }
+      ]
+    },
+    "httpPath": {
+      "title": "Http Path",
+      "description": "Databricks 计算资源 URL。",
+      "type": "string"
+    },
+    "catalog": {
+      "title": "Catalog",
+      "description": "数据源的 Catalog（例如 hive_metastore）。此为可选参数，若希望将元数据读取限制在单个 catalog 内可设置。留空时，OpenMetadata 采集将尝试扫描所有 catalog。",
+      "type": "string"
+    },
+    "databaseSchema": {
+      "title": "Database Schema",
+      "description": "数据源的数据库 Schema。此为可选参数，若希望将元数据读取限制在单个 schema 内可设置。留空时，OpenMetadata 采集将尝试扫描所有 schema。",
+      "type": "string"
+    },
+    "connectionTimeout": {
+      "title": "Connection Timeout",
+      "description": "等待数据源成功连接的最长时间（秒）。若连接尝试超过此超时时间，将返回错误。",
+      "type": "integer",
+      "default": 120
+    },
+    "queryHistoryTable": {
+      "title": "Query History Table",
+      "description": "用于获取查询历史的表名。",
+      "type": "string",
+      "default": "system.query.history"
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 schema 的正则表达式。",
+      "default": {
+        "includes": [],
+        "excludes": ["^information_schema$"]
+      },
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "仅包含/排除匹配该模式的数据库的正则表达式。",
+      "default": {
+        "includes": [],
+        "excludes": ["^system$"]
+      },
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsUsageExtraction": {
+      "description": "支持使用情况提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsLineageExtraction": {
+      "description": "支持血缘提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsDBTExtraction": {
+      "description": "支持 DBT 提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsProfiler": {
+      "title": "Supports Profiler",
+      "description": "支持 Profiler",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsDatabase": {
+      "title": "Supports Database",
+      "description": "源服务在其层级结构中支持 database 概念",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsQueryComment": {
+      "title": "Supports Query Comment",
+      "description": "对于使用 SQLAlchemy 的 Database Service，设为 True 可为从 OpenMetadata 运行的所有查询启用 comment。",
+      "type": "boolean",
+      "default": true
+    },
+    "sampleDataStorageConfig": {
+      "title": "Storage Config for Sample Data",
+      "description": "存储样例数据的存储配置",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.services.connections.database.SampleDataStorageConfig",
+      "properties": {
+        "config": {
+          "oneOf": [
+            {
+              "title": "No Sample Data Storage Config",
+              "type": "object",
+              "additionalProperties": false
+            },
+            {
+              "title": "Sample Data Storage Config",
+              "description": "用于存储样例数据的存储配置。",
+              "type": "object",
+              "properties": {
+                "bucketName": {
+                  "title": "Bucket Name",
+                  "description": "Bucket 名称。",
+                  "type": "string",
+                  "default": ""
+                },
+                "prefix": {
+                  "title": "Prefix",
+                  "description": "数据源前缀。",
+                  "type": "string",
+                  "default": ""
+                },
+                "filePathPattern": {
+                  "title": "File Path Pattern",
+                  "description": "提供生成样例数据文件存储路径的模式。",
+                  "type": "string",
+                  "default": "{service_name}/{database_name}/{database_schema_name}/{table_name}/sample_data.parquet"
+                },
+                "overwriteData": {
+                  "title": "Overwrite Sample Data",
+                  "description": "启用此字段时将创建单个 parquet 文件存储样例数据，否则每天创建一个新文件",
+                  "type": "boolean",
+                  "default": true
+                },
+                "storageConfig": {
+                  "oneOf": [
+                    {
+                      "title": "AWS S3 Storage Config",
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "description": "AWS 凭据配置。",
+                      "type": "object",
+                      "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+                      "properties": {
+                        "enabled": {
+                          "title": "Enable IAM Auth",
+                          "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+                          "type": "boolean",
+                          "default": false
+                        },
+                        "awsAccessKeyId": {
+                          "title": "AWS Access Key ID",
+                          "description": "AWS Access Key ID（访问密钥 ID）。",
+                          "type": "string"
+                        },
+                        "awsSecretAccessKey": {
+                          "title": "AWS Secret Access Key",
+                          "description": "AWS Secret Access Key（秘密访问密钥）。",
+                          "type": "string",
+                          "format": "password"
+                        },
+                        "awsRegion": {
+                          "title": "AWS Region",
+                          "description": "AWS 区域。",
+                          "type": "string"
+                        },
+                        "awsSessionToken": {
+                          "title": "AWS Session Token",
+                          "description": "AWS Session Token（会话令牌）。",
+                          "type": "string"
+                        },
+                        "endPointURL": {
+                          "title": "Endpoint URL",
+                          "description": "AWS 端点 URL。",
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "profileName": {
+                          "title": "Profile Name",
+                          "description": "与 boto 会话一起使用的配置文件名称。",
+                          "type": "string"
+                        },
+                        "assumeRoleArn": {
+                          "title": "Role Arn for Assume Role",
+                          "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+                          "type": "string"
+                        },
+                        "assumeRoleSessionName": {
+                          "title": "Role Session Name for Assume Role",
+                          "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+                          "type": "string",
+                          "default": "OpenMetadataSession"
+                        },
+                        "assumeRoleSourceIdentity": {
+                          "title": "Source Identity for Assume Role",
+                          "description": "Assume Role 的源身份。Assume Role 时可选。",
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": ["awsRegion"]
+                    },
+                    {
+                      "title": "OpenMetadata Storage",
+                      "type": "object",
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "required": ["hostPort", "httpPath", "authType"]
+}

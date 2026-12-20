@@ -1,0 +1,426 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GCS Connection",
+  "description": "GCS 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.storage.GCSConnection",
+  "definitions": {
+    "gcsType": {
+      "description": "GCS 服务类型。",
+      "type": "string",
+      "enum": ["GCS"],
+      "default": "GCS"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "GCS",
+      "type": "string",
+      "enum": ["GCS"]
+    },
+    "credentials": {
+      "title": "GCP Credentials",
+      "description": "GCP 凭据。",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.security.credentials.GCPCredentials",
+      "definitions": {
+        "gcpADC": {
+          "title": "GCP Application Default Credentials",
+          "description": "使用应用程序默认凭据（ADC）。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "title": "Credentials Type",
+              "description": "Google Cloud Platform ADC（应用默认凭据）。",
+              "type": "string",
+              "default": "gcp_adc",
+              "const": "gcp_adc"
+            },
+            "projectId": {
+              "title": "GCP Project ID",
+              "description": "用于解析元数据的 GCP 项目 ID。",
+              "oneOf": [
+                {
+                  "title": "Single Project ID",
+                  "type": "string"
+                },
+                {
+                  "title": "Multiple Project ID",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": null
+            }
+          }
+        },
+        "gcpCredentialsPath": {
+          "title": "GCP Credentials Path",
+          "description": "传入包含 GCP 凭据信息的文件路径。",
+          "type": "object",
+          "properties": {
+            "type": {
+              "title": "Credentials Type",
+              "description": "Google Cloud Platform 账户类型。",
+              "type": "string",
+              "default": "gcp_credential_path",
+              "const": "gcp_credential_path"
+            },
+            "path": {
+              "title": "Path",
+              "description": "包含 GCP 凭据信息的文件路径。",
+              "type": "string"
+            },
+            "projectId": {
+              "title": "GCP Project ID",
+              "description": "用于解析元数据的 GCP 项目 ID。",
+              "oneOf": [
+                {
+                  "title": "Single Project ID",
+                  "type": "string"
+                },
+                {
+                  "title": "Multiple Project ID",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ],
+              "default": null
+            }
+          }
+        },
+        "GCPImpersonateServiceAccountValues": {
+          "title": "GCP impersonate service account values",
+          "description": "传入用于模拟 Google Cloud 服务账户的值。",
+          "type": "object",
+          "properties": {
+            "impersonateServiceAccount": {
+              "title": "Target Service Account Email",
+              "description": "要模拟的服务账户邮箱。",
+              "type": "string"
+            },
+            "lifetime": {
+              "title": "Lifetime",
+              "description": "委派凭据的有效期（秒）。",
+              "type": "integer",
+              "default": 3600
+            }
+          }
+        }
+      },
+      "properties": {
+        "gcpConfig": {
+          "title": "GCP Credentials Configuration",
+          "description": "支持两种 GCP 认证方式：GCP 凭据值或 GCP 凭据路径。",
+          "oneOf": [
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.credentials.GCPValues",
+              "title": "GCP Credentials Values",
+              "description": "传入 GCP 提供的原始凭据值。",
+              "definitions": {
+                "singleProjectId": {
+                  "title": "Single Project ID",
+                  "type": "string"
+                },
+                "multipleProjectId": {
+                  "title": "Multiple Project ID",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "properties": {
+                "type": {
+                  "title": "Credentials Type",
+                  "description": "Google Cloud Platform 账户类型。",
+                  "type": "string",
+                  "default": "service_account",
+                  "const": "service_account"
+                },
+                "projectId": {
+                  "title": "Project ID",
+                  "description": "项目 ID。",
+                  "oneOf": [
+                    {
+                      "title": "Single Project ID",
+                      "type": "string"
+                    },
+                    {
+                      "title": "Multiple Project ID",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
+                },
+                "privateKeyId": {
+                  "title": "Private Key ID",
+                  "description": "Google Cloud 私钥 ID。",
+                  "type": "string"
+                },
+                "privateKey": {
+                  "title": "Private Key",
+                  "description": "Google Cloud 私钥。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "clientEmail": {
+                  "title": "Client Email",
+                  "description": "Google Cloud 服务账户邮箱。",
+                  "type": "string"
+                },
+                "clientId": {
+                  "title": "Client ID",
+                  "description": "Google Cloud 客户端 ID。",
+                  "type": "string"
+                },
+                "authUri": {
+                  "title": "Authentication URI",
+                  "description": "Google Cloud 认证 URI。",
+                  "type": "string",
+                  "format": "uri",
+                  "default": "https://accounts.google.com/o/oauth2/auth"
+                },
+                "tokenUri": {
+                  "title": "Token URI",
+                  "description": "Google Cloud 令牌 URI。",
+                  "type": "string",
+                  "format": "uri",
+                  "default": "https://oauth2.googleapis.com/token"
+                },
+                "authProviderX509CertUrl": {
+                  "title": "Authentication Provider x509 Certificate URL",
+                  "description": "Google Cloud 认证提供方证书 URL。",
+                  "type": "string",
+                  "format": "uri",
+                  "default": "https://www.googleapis.com/oauth2/v1/certs"
+                },
+                "clientX509CertUrl": {
+                  "title": "Client x509 Certificate URL",
+                  "description": "Google Cloud 客户端证书 URI。",
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "title": "GCP Credentials Path",
+              "description": "传入包含 GCP 凭据信息的文件路径。",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "title": "Credentials Type",
+                  "description": "Google Cloud Platform 账户类型。",
+                  "type": "string",
+                  "default": "gcp_credential_path",
+                  "const": "gcp_credential_path"
+                },
+                "path": {
+                  "title": "Path",
+                  "description": "包含 GCP 凭据信息的文件路径。",
+                  "type": "string"
+                },
+                "projectId": {
+                  "title": "GCP Project ID",
+                  "description": "用于解析元数据的 GCP 项目 ID。",
+                  "oneOf": [
+                    {
+                      "title": "Single Project ID",
+                      "type": "string"
+                    },
+                    {
+                      "title": "Multiple Project ID",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "default": null
+                }
+              }
+            },
+            {
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.credentials.GCPExternalAccount",
+              "title": "GCP External Account",
+              "description": "传入 GCP 提供的原始凭据值。",
+              "properties": {
+                "type": {
+                  "title": "Credentials Type",
+                  "description": "Google Cloud Platform 账户类型。",
+                  "type": "string",
+                  "default": "external_account",
+                  "const": "external_account"
+                },
+                "externalType": {
+                  "title": "GCP Account Type",
+                  "description": "Google Cloud Platform 账户类型。",
+                  "type": "string",
+                  "default": "external_account",
+                  "const": "external_account"
+                },
+                "audience": {
+                  "title": "Audience",
+                  "description": "Google Security Token Service audience，包含工作负载身份池的资源名称及该池中的提供方标识符。",
+                  "type": "string"
+                },
+                "subjectTokenType": {
+                  "title": "Subject Token Type",
+                  "description": "基于 OAuth 2.0 令牌交换规范的 Google Security Token Service 主体令牌类型。",
+                  "type": "string"
+                },
+                "tokenURL": {
+                  "title": "Token URL",
+                  "description": "Google Security Token Service 令牌交换端点。",
+                  "type": "string"
+                },
+                "credentialSource": {
+                  "title": "Credential Source",
+                  "description": "定义如何从本地环境获取外部凭据，以便通过 STS 端点交换为 GCP 访问令牌。",
+                  "type": "object",
+                  "javaType": "org.openmetadata.schema.security.credentials.credentialSource",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "title": "GCP Application Default Credentials",
+              "description": "使用应用默认凭据。",
+              "type": "object",
+              "properties": {
+                "type": {
+                  "title": "Credentials Type",
+                  "description": "Google Cloud Platform ADC（应用默认凭据）。",
+                  "type": "string",
+                  "default": "gcp_adc",
+                  "const": "gcp_adc"
+                },
+                "projectId": {
+                  "title": "GCP Project ID",
+                  "description": "用于解析元数据的 GCP 项目 ID。",
+                  "oneOf": [
+                    {
+                      "title": "Single Project ID",
+                      "type": "string"
+                    },
+                    {
+                      "title": "Multiple Project ID",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "default": null
+                }
+              }
+            }
+          ]
+        },
+        "gcpImpersonateServiceAccount": {
+          "title": "GCP Impersonate Service Account Configuration",
+          "description": "允许已认证的服务账户模拟另一个服务账户。",
+          "type": "object",
+          "properties": {
+            "impersonateServiceAccount": {
+              "title": "Target Service Account Email",
+              "description": "要模拟的服务账户邮箱。",
+              "type": "string"
+            },
+            "lifetime": {
+              "title": "Lifetime",
+              "description": "委派凭据的有效期（秒）。",
+              "type": "integer",
+              "default": 3600
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": ["gcpConfig"]
+    },
+    "bucketNames": {
+      "title": "Bucket Names",
+      "description": "数据源的存储桶名称列表。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": null
+    },
+    "connectionOptions": {
+      "title": "Connection Options",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionOptions",
+      "description": "构建连接时可发送给服务的附加连接选项，用于构建 URL。",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "connectionArguments": {
+      "title": "Connection Arguments",
+      "javaType": "org.openmetadata.schema.services.connections.database.ConnectionArguments",
+      "description": "连接时可发送给服务的附加连接参数，例如安全或协议配置。",
+      "type": "object",
+      "additionalProperties": {
+        ".{1,}": {
+          "type": "string"
+        }
+      }
+    },
+    "containerFilterPattern": {
+      "description": "仅获取匹配该模式的容器的正则表达式。",
+      "title": "Default Storage container Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    },
+    "supportsProfiler": {
+      "title": "Supports Profiler",
+      "description": "支持 Profiler",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["credentials"]
+}

@@ -1,0 +1,203 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KafkaConnection",
+  "description": "Kafka 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.messaging.KafkaConnection",
+  "definitions": {
+    "kafkaType": {
+      "description": "Kafka 服务类型。",
+      "type": "string",
+      "enum": ["Kafka"],
+      "default": "Kafka"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Kafka",
+      "type": "string",
+      "enum": ["Kafka"]
+    },
+    "bootstrapServers": {
+      "title": "Bootstrap Servers",
+      "description": "Kafka 引导服务器，以逗号分隔，例如：host1:9092,host2:9092。",
+      "type": "string"
+    },
+    "schemaRegistryURL": {
+      "title": "Schema Registry URL",
+      "description": "Confluent Kafka Schema Registry 地址。",
+      "type": "string",
+      "format": "uri"
+    },
+    "saslUsername": {
+      "title": "SASL Username",
+      "description": "sasl.username 消费者配置属性。",
+      "type": "string"
+    },
+    "saslPassword": {
+      "title": "SASL Password",
+      "description": "sasl.password 消费者配置属性。",
+      "type": "string",
+      "format": "password"
+    },
+    "securityProtocol": {
+      "title": "Security Protocol",
+      "description": "security.protocol 消费者配置属性。",
+      "type": "string",
+      "enum": ["PLAINTEXT", "SASL_PLAINTEXT", "SASL_SSL", "SSL"],
+      "default": "PLAINTEXT"
+    },
+    "saslMechanism": {
+      "title": "SASL Mechanism",
+      "description": "sasl.mechanism 消费者配置属性。",
+      "default": "PLAIN",
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "javaType": "org.openmetadata.schema.services.connections.messaging.SaslMechanismType",
+      "type": "string",
+      "enum": ["PLAIN", "GSSAPI", "SCRAM-SHA-256", "SCRAM-SHA-512", "OAUTHBEARER"]
+    },
+    "basicAuthUserInfo": {
+      "title": "Schema Registry Basic Auth User Info",
+      "description": "basic.auth.user.info Schema Registry 配置属性，HTTP 客户端凭据，格式为 username:password。",
+      "type": "string",
+      "format": "password"
+    },
+    "consumerConfig": {
+      "title": "Consumer Config",
+      "description": "Confluent Kafka 消费者配置。参见 https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md",
+      "type": "object",
+      "default": {},
+      "additionalProperties": true
+    },
+    "schemaRegistryConfig": {
+      "title": "Schema Registry Config",
+      "description": "Confluent Kafka Schema Registry 配置。参见 https://docs.confluent.io/5.5.1/clients/confluent-kafka-python/index.html#confluent_kafka.schema_registry.SchemaRegistryClient",
+      "type": "object",
+      "default": {},
+      "additionalProperties": true
+    },
+    "schemaRegistryTopicSuffixName": {
+      "title": "Schema Registry Topic Suffix Name",
+      "description": "Schema Registry 主题后缀名。追加到主题名后，用于从注册中心获取主题 schema。",
+      "type": "string",
+      "default": "-value"
+    },
+    "consumerConfigSSL": {
+      "title": "Consumer Config SSL",
+      "description": "消费者配置 SSL。用于为 Consumer Config 连接启用 SSL 的配置。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Validate SSL Client Config",
+          "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "caCertificate": {
+              "title": "CA Certificate",
+              "description": "用于 SSL 验证的 CA 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslCertificate": {
+              "title": "SSL Certificate",
+              "description": "用于客户端认证的 SSL 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslKey": {
+              "title": "SSL Key",
+              "description": "与 SSL 证书关联的私钥。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            }
+          }
+        }
+      ]
+    },
+    "schemaRegistrySSL": {
+      "title": "Schema Registry SSL",
+      "description": "Schema Registry SSL 配置。用于为 Schema Registry 连接启用 SSL 的配置。",
+      "javaType": "org.openmetadata.schema.security.ssl.SSLConfig",
+      "mask": true,
+      "oneOf": [
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "Validate SSL Client Config",
+          "description": "OpenMetadata 客户端配置为校验 SSL 证书。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.security.ssl.ValidateSSLClientConfig",
+          "additionalProperties": false,
+          "properties": {
+            "caCertificate": {
+              "title": "CA Certificate",
+              "description": "用于 SSL 验证的 CA 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslCertificate": {
+              "title": "SSL Certificate",
+              "description": "用于客户端认证的 SSL 证书。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            },
+            "sslKey": {
+              "title": "SSL Key",
+              "description": "与 SSL 证书关联的私钥。",
+              "type": "string",
+              "format": "password",
+              "accept": [".pem", ".crt", ".cer", ".der", ".p12"],
+              "uiFieldType": "fileOrInput"
+            }
+          }
+        }
+      ]
+    },
+    "topicFilterPattern": {
+      "description": "仅获取匹配该模式的主题的正则表达式。",
+      "title": "Default Topic Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["bootstrapServers"]
+}

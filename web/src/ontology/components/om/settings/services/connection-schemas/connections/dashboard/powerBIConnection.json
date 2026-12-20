@@ -1,0 +1,814 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PowerBIConnection",
+  "description": "PowerBI 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.dashboard.PowerBIConnection",
+  "definitions": {
+    "powerBiType": {
+      "description": "PowerBI 服务类型。",
+      "type": "string",
+      "enum": ["PowerBI"],
+      "default": "PowerBI"
+    },
+    "localConfig": {
+      "title": "Local Config",
+      "description": "本地配置源，无需发送额外信息。",
+      "type": "object",
+      "properties": {
+        "pbitFileConfigType": {
+          "description": "pbit 文件配置类型",
+          "type": "string",
+          "enum": ["local"],
+          "default": "local"
+        },
+        "path": {
+          "title": "Path",
+          "description": "pbit 文件目录路径",
+          "type": "string"
+        },
+        "pbitFilesExtractDir": {
+          "title": "pbit Files Extraction Directory",
+          "description": "解压 .pbit 文件并提取 datamodel schema 的文件夹路径",
+          "type": "string",
+          "default": "/tmp/pbitFiles"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "PowerBI",
+      "type": "string",
+      "enum": ["PowerBI"]
+    },
+    "clientId": {
+      "title": "Client ID",
+      "description": "PowerBI 的 client_id。",
+      "type": "string"
+    },
+    "clientSecret": {
+      "title": "Client Secret",
+      "description": "PowerBI 的 clientSecret。",
+      "type": "string",
+      "format": "password"
+    },
+    "tenantId": {
+      "title": "Tenant ID",
+      "description": "PowerBI 的 Tenant ID。",
+      "type": "string"
+    },
+    "apiURL": {
+      "title": "PowerBI REST API url",
+      "description": "调用 PowerBI REST API 提取元数据的 API URL。默认为 `https://api.powerbi.com`。不同环境可提供自定义 URL。",
+      "type": "string",
+      "default": "https://api.powerbi.com"
+    },
+    "authorityURI": {
+      "title": "Authority URI",
+      "description": "PowerBI 服务的 Authority URI。",
+      "type": "string",
+      "default": "https://login.microsoftonline.com/"
+    },
+    "hostPort": {
+      "expose": true,
+      "title": "Host and Port",
+      "description": "PowerBI 服务的 Dashboard URL。",
+      "type": "string",
+      "format": "uri",
+      "default": "https://app.powerbi.com"
+    },
+    "scope": {
+      "title": "Scope",
+      "description": "PowerBI 权限范围。",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": ["https://analysis.windows.net/powerbi/api/.default"]
+    },
+    "pagination_entity_per_page": {
+      "title": "Pagination Entity Per Page",
+      "description": "用于 PowerBI API 分页的实体限制。",
+      "type": "integer",
+      "default": 100
+    },
+    "useAdminApis": {
+      "title": "Use PowerBI Admin APIs",
+      "description": "使用 Admin API 获取 PowerBI 元数据",
+      "type": "boolean",
+      "default": true
+    },
+    "displayTableNameFromSource": {
+      "title": "Display Table Name from source",
+      "description": "datamodel 表显示源表名而非重命名后的表名",
+      "type": "boolean",
+      "default": false
+    },
+    "pbitFilesSource": {
+      "title": "PowerBI .pbit Files Source",
+      "description": "获取 .pbit 文件以提取血缘信息的来源",
+      "oneOf": [
+        {
+          "title": "Local Config",
+          "description": "本地配置源，无需发送额外信息。",
+          "type": "object",
+          "properties": {
+            "pbitFileConfigType": {
+              "description": "pbit 文件配置类型。",
+              "type": "string",
+              "enum": ["local"],
+              "default": "local"
+            },
+            "path": {
+              "title": "Path",
+              "description": "pbit 文件的目录路径。",
+              "type": "string"
+            },
+            "pbitFilesExtractDir": {
+              "title": "pbit Files Extraction Directory",
+              "description": ".pbit 文件解压并提取 datamodel schema 的文件夹路径。",
+              "type": "string",
+              "default": "/tmp/pbitFiles"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "AzureConfig",
+          "description": "pbit 文件的 Azure 存储配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.services.connections.dashboard.powerbi.AzureConfig",
+          "properties": {
+            "pbitFileConfigType": {
+              "description": "pbit 文件配置类型。",
+              "type": "string",
+              "enum": ["azure"],
+              "default": "azure"
+            },
+            "securityConfig": {
+              "title": "Azure Config Source",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "description": "OpenMetadata 客户端安全配置。",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.credentials.AzureCredentials",
+              "properties": {
+                "clientId": {
+                  "title": "Client ID",
+                  "description": "服务主体应用 ID（客户端 ID）。",
+                  "type": "string"
+                },
+                "clientSecret": {
+                  "title": "Client Secret",
+                  "description": "服务主体密码（客户端密钥）。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "tenantId": {
+                  "title": "Tenant ID",
+                  "description": "Azure 订阅的租户 ID。",
+                  "type": "string"
+                },
+                "accountName": {
+                  "title": "Storage Account Name",
+                  "description": "存储账户名称。",
+                  "type": "string"
+                },
+                "vaultName": {
+                  "title": "Key Vault Name",
+                  "description": "Key Vault 名称。",
+                  "type": "string"
+                },
+                "scopes": {
+                  "title": "Scopes",
+                  "description": "获取访问令牌的 scopes，例如 api://6dfX33ab-XXXX-49df-XXXX-3459eX817d3e/.default。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "prefixConfig": {
+              "title": "Prefix Config",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "description": "存储 .pbit 文件的 bucket 详情。",
+              "javaType": "org.openmetadata.schema.services.connections.dashboard.powerbi.bucketDetails",
+              "type": "object",
+              "properties": {
+                "bucketName": {
+                  "title": "Bucket Name",
+                  "description": "存储 .pbit 文件的 bucket 名称。",
+                  "type": "string"
+                },
+                "objectPrefix": {
+                  "title": "Object Prefix",
+                  "description": "存储 .pbit 文件的文件夹路径。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "pbitFilesExtractDir": {
+              "title": "pbit Files Extraction Directory",
+              "description": ".pbit 文件解压并提取 datamodel schema 的文件夹路径。",
+              "type": "string",
+              "default": "/tmp/pbitFiles"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["securityConfig"]
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "GCSConfig",
+          "description": "pbit 文件的 GCS 存储配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.services.connections.dasboard.powerbi.GCSConfig",
+          "properties": {
+            "pbitFileConfigType": {
+              "description": "pbit 文件配置类型。",
+              "type": "string",
+              "enum": ["gcs"],
+              "default": "gcs"
+            },
+            "securityConfig": {
+              "title": "GCS Security Config",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "description": "OpenMetadata 客户端安全配置。",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.credentials.GCPCredentials",
+              "definitions": {
+                "gcpADC": {
+                  "title": "GCP Application Default Credentials",
+                  "description": "使用应用程序默认凭据（ADC）。",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "title": "Credentials Type",
+                      "description": "Google Cloud Platform ADC（应用默认凭据）。",
+                      "type": "string",
+                      "default": "gcp_adc",
+                      "const": "gcp_adc"
+                    },
+                    "projectId": {
+                      "title": "GCP Project ID",
+                      "description": "用于解析元数据的 GCP 项目 ID。",
+                      "oneOf": [
+                        {
+                          "title": "Single Project ID",
+                          "type": "string"
+                        },
+                        {
+                          "title": "Multiple Project ID",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ],
+                      "default": null
+                    }
+                  }
+                },
+                "gcpCredentialsPath": {
+                  "title": "GCP Credentials Path",
+                  "description": "传入包含 GCP 凭据信息的文件路径。",
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "title": "Credentials Type",
+                      "description": "Google Cloud Platform 账户类型。",
+                      "type": "string",
+                      "default": "gcp_credential_path",
+                      "const": "gcp_credential_path"
+                    },
+                    "path": {
+                      "title": "Path",
+                      "description": "包含 GCP 凭据信息的文件路径。",
+                      "type": "string"
+                    },
+                    "projectId": {
+                      "title": "GCP Project ID",
+                      "description": "用于解析元数据的 GCP 项目 ID。",
+                      "oneOf": [
+                        {
+                          "title": "Single Project ID",
+                          "type": "string"
+                        },
+                        {
+                          "title": "Multiple Project ID",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ],
+                      "default": null
+                    }
+                  }
+                },
+                "GCPImpersonateServiceAccountValues": {
+                  "title": "GCP impersonate service account values",
+                  "description": "传入用于模拟 Google Cloud 服务账户的值。",
+                  "type": "object",
+                  "properties": {
+                    "impersonateServiceAccount": {
+                      "title": "Target Service Account Email",
+                      "description": "要模拟的服务账户邮箱。",
+                      "type": "string"
+                    },
+                    "lifetime": {
+                      "title": "Lifetime",
+                      "description": "委派凭据的有效期（秒）。",
+                      "type": "integer",
+                      "default": 3600
+                    }
+                  }
+                }
+              },
+              "properties": {
+                "gcpConfig": {
+                  "title": "GCP Credentials Configuration",
+                  "description": "支持两种 GCP 认证方式：GCP 凭据值或 GCP 凭据路径。",
+                  "oneOf": [
+                    {
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "type": "object",
+                      "javaType": "org.openmetadata.schema.security.credentials.GCPValues",
+                      "title": "GCP Credentials Values",
+                      "description": "传入 GCP 提供的原始凭据值。",
+                      "definitions": {
+                        "singleProjectId": {
+                          "title": "Single Project ID",
+                          "type": "string"
+                        },
+                        "multipleProjectId": {
+                          "title": "Multiple Project ID",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "properties": {
+                        "type": {
+                          "title": "Credentials Type",
+                          "description": "Google Cloud Platform 账户类型。",
+                          "type": "string",
+                          "default": "service_account",
+                          "const": "service_account"
+                        },
+                        "projectId": {
+                          "title": "Project ID",
+                          "description": "项目 ID。",
+                          "oneOf": [
+                            {
+                              "title": "Single Project ID",
+                              "type": "string"
+                            },
+                            {
+                              "title": "Multiple Project ID",
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
+                        },
+                        "privateKeyId": {
+                          "title": "Private Key ID",
+                          "description": "Google Cloud 私钥 ID。",
+                          "type": "string"
+                        },
+                        "privateKey": {
+                          "title": "Private Key",
+                          "description": "Google Cloud 私钥。",
+                          "type": "string",
+                          "format": "password"
+                        },
+                        "clientEmail": {
+                          "title": "Client Email",
+                          "description": "Google Cloud 服务账户邮箱。",
+                          "type": "string"
+                        },
+                        "clientId": {
+                          "title": "Client ID",
+                          "description": "Google Cloud 客户端 ID。",
+                          "type": "string"
+                        },
+                        "authUri": {
+                          "title": "Authentication URI",
+                          "description": "Google Cloud 认证 URI。",
+                          "type": "string",
+                          "format": "uri",
+                          "default": "https://accounts.google.com/o/oauth2/auth"
+                        },
+                        "tokenUri": {
+                          "title": "Token URI",
+                          "description": "Google Cloud 令牌 URI。",
+                          "type": "string",
+                          "format": "uri",
+                          "default": "https://oauth2.googleapis.com/token"
+                        },
+                        "authProviderX509CertUrl": {
+                          "title": "Authentication Provider x509 Certificate URL",
+                          "description": "Google Cloud 认证提供方证书 URL。",
+                          "type": "string",
+                          "format": "uri",
+                          "default": "https://www.googleapis.com/oauth2/v1/certs"
+                        },
+                        "clientX509CertUrl": {
+                          "title": "Client x509 Certificate URL",
+                          "description": "Google Cloud 客户端证书 URI。",
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "title": "GCP Credentials Path",
+                      "description": "传入包含 GCP 凭据信息的文件路径。",
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "title": "Credentials Type",
+                          "description": "Google Cloud Platform 账户类型。",
+                          "type": "string",
+                          "default": "gcp_credential_path",
+                          "const": "gcp_credential_path"
+                        },
+                        "path": {
+                          "title": "Path",
+                          "description": "包含 GCP 凭据信息的文件路径。",
+                          "type": "string"
+                        },
+                        "projectId": {
+                          "title": "GCP Project ID",
+                          "description": "用于解析元数据的 GCP 项目 ID。",
+                          "oneOf": [
+                            {
+                              "title": "Single Project ID",
+                              "type": "string"
+                            },
+                            {
+                              "title": "Multiple Project ID",
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ],
+                          "default": null
+                        }
+                      }
+                    },
+                    {
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "type": "object",
+                      "javaType": "org.openmetadata.schema.security.credentials.GCPExternalAccount",
+                      "title": "GCP External Account",
+                      "description": "传入 GCP 提供的原始凭据值。",
+                      "properties": {
+                        "type": {
+                          "title": "Credentials Type",
+                          "description": "Google Cloud Platform 账户类型。",
+                          "type": "string",
+                          "default": "external_account",
+                          "const": "external_account"
+                        },
+                        "externalType": {
+                          "title": "GCP Account Type",
+                          "description": "Google Cloud Platform 账户类型。",
+                          "type": "string",
+                          "default": "external_account",
+                          "const": "external_account"
+                        },
+                        "audience": {
+                          "title": "Audience",
+                          "description": "Google Security Token Service audience，包含工作负载身份池的资源名称及该池中的提供方标识符。",
+                          "type": "string"
+                        },
+                        "subjectTokenType": {
+                          "title": "Subject Token Type",
+                          "description": "基于 OAuth 2.0 令牌交换规范的 Google Security Token Service 主体令牌类型。",
+                          "type": "string"
+                        },
+                        "tokenURL": {
+                          "title": "Token URL",
+                          "description": "Google Security Token Service 令牌交换端点。",
+                          "type": "string"
+                        },
+                        "credentialSource": {
+                          "title": "Credential Source",
+                          "description": "定义如何从本地环境获取外部凭据，以便通过 STS 端点交换为 GCP 访问令牌。",
+                          "type": "object",
+                          "javaType": "org.openmetadata.schema.security.credentials.credentialSource",
+                          "additionalProperties": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "title": "GCP Application Default Credentials",
+                      "description": "使用应用默认凭据。",
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "title": "Credentials Type",
+                          "description": "Google Cloud Platform ADC（应用默认凭据）。",
+                          "type": "string",
+                          "default": "gcp_adc",
+                          "const": "gcp_adc"
+                        },
+                        "projectId": {
+                          "title": "GCP Project ID",
+                          "description": "用于解析元数据的 GCP 项目 ID。",
+                          "oneOf": [
+                            {
+                              "title": "Single Project ID",
+                              "type": "string"
+                            },
+                            {
+                              "title": "Multiple Project ID",
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ],
+                          "default": null
+                        }
+                      }
+                    }
+                  ]
+                },
+                "gcpImpersonateServiceAccount": {
+                  "title": "GCP Impersonate Service Account Configuration",
+                  "description": "允许已认证的服务账户模拟另一个服务账户。",
+                  "type": "object",
+                  "properties": {
+                    "impersonateServiceAccount": {
+                      "title": "Target Service Account Email",
+                      "description": "要模拟的服务账户邮箱。",
+                      "type": "string"
+                    },
+                    "lifetime": {
+                      "title": "Lifetime",
+                      "description": "委派凭据的有效期（秒）。",
+                      "type": "integer",
+                      "default": 3600
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "required": ["gcpConfig"]
+            },
+            "prefixConfig": {
+              "title": "Prefix Config",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "description": "存储 .pbit 文件的 bucket 详情。",
+              "javaType": "org.openmetadata.schema.services.connections.dashboard.powerbi.bucketDetails",
+              "type": "object",
+              "properties": {
+                "bucketName": {
+                  "title": "Bucket Name",
+                  "description": "存储 .pbit 文件的 bucket 名称。",
+                  "type": "string"
+                },
+                "objectPrefix": {
+                  "title": "Object Prefix",
+                  "description": "存储 .pbit 文件的文件夹路径。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "pbitFilesExtractDir": {
+              "title": "pbit Files Extraction Directory",
+              "description": ".pbit 文件解压并提取 datamodel schema 的文件夹路径。",
+              "type": "string",
+              "default": "/tmp/pbitFiles"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["securityConfig"]
+        },
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "title": "S3Config",
+          "description": "pbit 文件的 S3 存储配置。",
+          "type": "object",
+          "javaType": "org.openmetadata.schema.services.connections.dashboard.powerbi.S3Config",
+          "properties": {
+            "pbitFileConfigType": {
+              "description": "pbit 文件配置类型。",
+              "type": "string",
+              "enum": ["s3"],
+              "default": "s3"
+            },
+            "securityConfig": {
+              "title": "S3 Security Config",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "description": "OpenMetadata 客户端安全配置。",
+              "type": "object",
+              "javaType": "org.openmetadata.schema.security.credentials.AWSCredentials",
+              "properties": {
+                "enabled": {
+                  "title": "Enable IAM Auth",
+                  "description": "是否启用 AWS IAM 认证。启用后使用默认凭据提供链（环境变量、实例配置文件等）。默认为 false 以保持向后兼容。",
+                  "type": "boolean",
+                  "default": false
+                },
+                "awsAccessKeyId": {
+                  "title": "AWS Access Key ID",
+                  "description": "AWS Access Key ID（访问密钥 ID）。",
+                  "type": "string"
+                },
+                "awsSecretAccessKey": {
+                  "title": "AWS Secret Access Key",
+                  "description": "AWS Secret Access Key（秘密访问密钥）。",
+                  "type": "string",
+                  "format": "password"
+                },
+                "awsRegion": {
+                  "title": "AWS Region",
+                  "description": "AWS 区域。",
+                  "type": "string"
+                },
+                "awsSessionToken": {
+                  "title": "AWS Session Token",
+                  "description": "AWS Session Token（会话令牌）。",
+                  "type": "string"
+                },
+                "endPointURL": {
+                  "title": "Endpoint URL",
+                  "description": "AWS 端点 URL。",
+                  "type": "string",
+                  "format": "uri"
+                },
+                "profileName": {
+                  "title": "Profile Name",
+                  "description": "与 boto 会话一起使用的配置文件名称。",
+                  "type": "string"
+                },
+                "assumeRoleArn": {
+                  "title": "Role Arn for Assume Role",
+                  "description": "要担任的角色的 Amazon Resource Name（ARN）。Assume Role 时必填。",
+                  "type": "string"
+                },
+                "assumeRoleSessionName": {
+                  "title": "Role Session Name for Assume Role",
+                  "description": "担任角色会话的标识符。当同一角色被不同主体或出于不同原因担任时，使用角色会话名称唯一标识会话。Assume Role 时必填。",
+                  "type": "string",
+                  "default": "OpenMetadataSession"
+                },
+                "assumeRoleSourceIdentity": {
+                  "title": "Source Identity for Assume Role",
+                  "description": "Assume Role 的源身份。Assume Role 时可选。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false,
+              "required": ["awsRegion"]
+            },
+            "prefixConfig": {
+              "title": "Prefix Config",
+              "$schema": "http://json-schema.org/draft-07/schema#",
+              "description": "存储 .pbit 文件的 bucket 详情。",
+              "javaType": "org.openmetadata.schema.services.connections.dashboard.powerbi.bucketDetails",
+              "type": "object",
+              "properties": {
+                "bucketName": {
+                  "title": "Bucket Name",
+                  "description": "存储 .pbit 文件的 bucket 名称。",
+                  "type": "string"
+                },
+                "objectPrefix": {
+                  "title": "Object Prefix",
+                  "description": "存储 .pbit 文件的文件夹路径。",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "pbitFilesExtractDir": {
+              "title": "pbit Files Extraction Directory",
+              "description": ".pbit 文件解压并提取 datamodel schema 的文件夹路径。",
+              "type": "string",
+              "default": "/tmp/pbitFiles"
+            }
+          },
+          "additionalProperties": false,
+          "required": ["securityConfig"]
+        }
+      ]
+    },
+    "dashboardFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 dashboard 的正则表达式。",
+      "title": "Default Dashboard Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "chartFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 chart 的正则表达式。",
+      "title": "Default Chart Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataModelFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 data model 的正则表达式。",
+      "title": "Default Data Model Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "projectFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 project 的正则表达式。",
+      "title": "Default Project Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["clientId", "clientSecret", "tenantId"]
+}

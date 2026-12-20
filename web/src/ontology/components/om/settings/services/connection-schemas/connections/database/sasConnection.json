@@ -1,0 +1,177 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SASConnection",
+  "description": "SAS 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.database.SASConnection",
+  "definitions": {
+    "sasType": {
+      "description": "服务类型。",
+      "type": "string",
+      "enum": ["SAS"],
+      "default": "SAS"
+    }
+  },
+  "properties": {
+    "type": {
+      "description": "服务类型。",
+      "default": "SAS",
+      "type": "string",
+      "enum": ["SAS"]
+    },
+    "username": {
+      "description": "连接 SAS Viya 的用户名。",
+      "type": "string"
+    },
+    "password": {
+      "description": "连接 SAS Viya 的密码。",
+      "type": "string",
+      "format": "password"
+    },
+    "serverHost": {
+      "description": "SAS Viya 部署的主机名。",
+      "type": "string",
+      "format": "uri"
+    },
+    "datatables": {
+      "description": "启用 datatables 采集。",
+      "type": "boolean",
+      "default": true
+    },
+    "dataTablesCustomFilter": {
+      "title": "Custom Filter for datatables",
+      "description": "datatables 的自定义过滤器。",
+      "oneOf": [
+        {
+          "title": "No Custom Filter",
+          "description": "采集 datatables 元数据时不包含自定义过滤器。",
+          "type": "object"
+        },
+        {
+          "title": "Custom Filter",
+          "description": "采集 datatables 元数据时包含自定义过滤器。",
+          "type": "string"
+        }
+      ]
+    },
+    "reports": {
+      "description": "启用 report 采集。",
+      "type": "boolean",
+      "default": false
+    },
+    "reportsCustomFilter": {
+      "title": "Custom Filter for reports",
+      "description": "reports 的自定义过滤器。",
+      "oneOf": [
+        {
+          "title": "No Custom Filter",
+          "description": "采集 reports 元数据时不包含自定义过滤器。",
+          "type": "object"
+        },
+        {
+          "title": "Custom Filter",
+          "description": "采集 reports 元数据时包含自定义过滤器。",
+          "type": "string"
+        }
+      ]
+    },
+    "dataflows": {
+      "description": "启用 dataflow 采集。",
+      "type": "boolean",
+      "default": false
+    },
+    "dataflowsCustomFilter": {
+      "title": "Custom Filter for dataflows",
+      "description": "dataflows 的自定义过滤器。",
+      "oneOf": [
+        {
+          "title": "No Custom Filter",
+          "description": "采集 dataflows 元数据时不包含自定义过滤器。",
+          "type": "object"
+        },
+        {
+          "title": "Custom Filter",
+          "description": "采集 dataflows 元数据时包含自定义过滤器。",
+          "type": "string"
+        }
+      ]
+    },
+    "schemaFilterPattern": {
+      "title": "Default Schema Filter Pattern",
+      "description": "仅包含/排除匹配该模式的 schema 的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableFilterPattern": {
+      "title": "Default Table Filter Pattern",
+      "description": "仅包含/排除匹配该模式的表的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "databaseFilterPattern": {
+      "title": "Default Database Filter Pattern",
+      "description": "仅包含/排除匹配该模式的数据库的正则表达式。",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["username", "password", "serverHost"],
+  "additionalProperties": false
+}

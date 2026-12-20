@@ -1,0 +1,38 @@
+{
+  "createClassification": {
+    "name": "Certification",
+    "displayName": "数据认证",
+    "description": "为数据资产提供认证标识，让使用者对数据资产的可靠程度有清晰认知。",
+    "provider": "system",
+    "mutuallyExclusive": "true"
+  },
+  "createTags": [
+    {
+      "name": "Bronze",
+      "displayName": "青铜",
+      "description": "青铜级认证的数据资产。",
+      "style": {
+        "color": "#C08329",
+        "iconURL": "BronzeCertification.svg"
+      }
+    },
+    {
+      "name": "Silver",
+      "displayName": "白银",
+      "description": "白银级认证的数据资产。",
+      "style": {
+        "color": "#ADADAD",
+        "iconURL": "SilverCertification.svg"
+      }
+    },
+    {
+      "name": "Gold",
+      "displayName": "黄金",
+      "description": "黄金级认证的数据资产。",
+      "style": {
+        "color": "#FFCE00",
+        "iconURL": "GoldCertification.svg"
+      }
+    }
+  ]
+}

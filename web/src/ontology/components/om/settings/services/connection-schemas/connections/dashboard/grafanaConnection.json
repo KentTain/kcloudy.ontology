@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GrafanaConnection",
+  "description": "Grafana 连接配置。",
+  "type": "object",
+  "javaType": "org.openmetadata.schema.services.connections.dashboard.GrafanaConnection",
+  "definitions": {
+    "grafanaType": {
+      "description": "Grafana 服务类型。",
+      "type": "string",
+      "enum": ["Grafana"],
+      "default": "Grafana"
+    }
+  },
+  "properties": {
+    "type": {
+      "title": "Service Type",
+      "description": "服务类型。",
+      "default": "Grafana",
+      "type": "string",
+      "enum": ["Grafana"]
+    },
+    "hostPort": {
+      "title": "Host and Port",
+      "description": "Grafana 实例 URL。",
+      "type": "string",
+      "format": "uri",
+      "expose": true
+    },
+    "apiKey": {
+      "title": "Service Account Token",
+      "description": "用于认证 Grafana API 的 Service Account Token。请使用 Service Account Token（格式：glsa_xxxx）进行认证。Grafana 自 2025 年 1 月起不再支持旧版 API Key。支持自托管和 Grafana Cloud。完整元数据提取需要 Admin 角色。",
+      "type": "string",
+      "format": "password"
+    },
+    "verifySSL": {
+      "title": "Verify SSL",
+      "description": "是否验证 Grafana 的 SSL 证书。默认为 true。",
+      "type": "boolean",
+      "default": true
+    },
+    "dashboardFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 dashboard 的正则表达式。",
+      "title": "Default Dashboard Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "chartFilterPattern": {
+      "description": "仅包含/排除匹配该模式的 chart 的正则表达式。",
+      "title": "Default Chart Filter Pattern",
+      "type": "object",
+      "javaType": "org.openmetadata.schema.metadataIngestion.FilterPattern",
+      "properties": {
+        "includes": {
+          "description": "字符串/正则模式列表，仅包含匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "description": "字符串/正则模式列表，排除匹配的数据库实体。",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "pageSize": {
+      "title": "Page Size",
+      "description": "API 请求分页的每页大小。默认为 100。",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1
+    },
+    "supportsMetadataExtraction": {
+      "title": "Supports Metadata Extraction",
+      "description": "支持元数据提取。",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "additionalProperties": false,
+  "required": ["hostPort", "apiKey"]
+}
