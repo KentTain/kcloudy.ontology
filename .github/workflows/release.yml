@@ -61,13 +61,13 @@ jobs:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
         run: git config --global url."https://oauth2:${GITEE_TOKEN}@gitee.com/".insteadOf "git@gitee.com:"
 
-      - name: 拉主仓（Gitee @feature/hermes-integration，production-ontology-web 目标所在分支）
+      - name: 拉主仓（Gitee @main，production-ontology-web 目标已随子仓化合入主干）
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
         run: |
           # 须显式锁定集成分支：Gitee 默认分支 develop 尚无 production-ontology-web
           # 目标（合并 main 后可用 Workflow dispatch env 覆盖）
-          git clone --depth 1 --branch feature/hermes-integration "https://oauth2:${GITEE_TOKEN}@gitee.com/kenttian/kcloudy.ai-platform.git" "${MAIN_REPO_DIR}"
+          git clone --depth 1 --branch main "https://oauth2:${GITEE_TOKEN}@gitee.com/kenttian/kcloudy.ai-platform.git" "${MAIN_REPO_DIR}"
           # 清除 remote URL 中的 token（workspace 即弃，防御性清理仍保留）
           git -C "${MAIN_REPO_DIR}" remote set-url origin https://gitee.com/kenttian/kcloudy.ai-platform.git
           # 物化 hr 子模块挂载点：main.ts 无条件静态导入 ./hr，ont-frontend-builder
