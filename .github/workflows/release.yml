@@ -55,6 +55,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 配置 Gitee token（hr submodule 经 https 拉取）
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: git config --global url."https://oauth2:${GITEE_TOKEN}@gitee.com/".insteadOf "git@gitee.com:"
+
       - name: 拉主仓（Gitee @feature/hermes-integration，production-ontology-web 目标所在分支）
         env:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
@@ -64,6 +69,9 @@ jobs:
           git clone --depth 1 --branch feature/hermes-integration "https://oauth2:${GITEE_TOKEN}@gitee.com/kenttian/kcloudy.ai-platform.git" "${MAIN_REPO_DIR}"
           # 清除 remote URL 中的 token（workspace 即弃，防御性清理仍保留）
           git -C "${MAIN_REPO_DIR}" remote set-url origin https://gitee.com/kenttian/kcloudy.ai-platform.git
+          # 物化 hr 子模块挂载点：main.ts 无条件静态导入 ./hr，ont-frontend-builder
+          # 的 hr 前端 COPY 需要 mount 实体（insteadOf 已配，.gitmodules ssh 形态转 https）
+          git -C "${MAIN_REPO_DIR}" submodule update --init --depth 1 server/python/src/modules/hr
 
       - name: 子仓内容装配至主仓挂载点（等价 bootstrap.sh rsync 语义，被测代码由子仓 HEAD 锁定）
         run: |
