@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { MoreHorizontalIcon, PowerIcon, TagIcon, Trash2Icon } from "lucide-vue-next";
 import { computed, h, watch } from "vue";
 import { RouterLink } from "vue-router";
@@ -76,7 +76,7 @@ const tagsTable = useDataTable<Tag>({
   enabled: () => Boolean(currentClassificationFqn.value),
   initialState: {
     columnPinning: {
-      right: ["actions"],
+      end: ["actions"],
     },
   },
   remoteFetchFn: fetchTags,

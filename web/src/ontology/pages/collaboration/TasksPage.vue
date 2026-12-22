@@ -7,7 +7,7 @@
  */
 
 import { ClipboardList, RefreshCw, Settings } from "@lucide/vue";
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { computed, h, onMounted, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
 

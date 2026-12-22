@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { BrushCleaningIcon, RefreshCwIcon, SearchIcon } from "lucide-vue-next";
 import { h, nextTick, ref, watch } from "vue";
 import { RouterLink, useRoute, useRouter } from "vue-router";

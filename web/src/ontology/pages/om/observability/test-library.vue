@@ -46,7 +46,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import {
   CirclePowerIcon,
   FlaskConicalIcon,

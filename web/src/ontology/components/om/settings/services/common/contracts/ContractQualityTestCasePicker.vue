@@ -12,7 +12,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { watchDebounced } from "@vueuse/core";
 import { computed, h, ref, shallowRef, watch } from "vue";
 import { toast } from "vue-sonner";

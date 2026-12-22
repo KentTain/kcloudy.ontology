@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { GlobeIcon } from "lucide-vue-next";
 import { computed, h, watch } from "vue";
 import { DataTable, SmartTooltip, useDataTable } from "@/components";

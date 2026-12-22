@@ -4,7 +4,7 @@
 
 <script lang="ts" setup>
 // biome-ignore-all lint/correctness/noUnusedImports: Vue SFC template bindings are consumed by the Vue compiler.
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { ArrowDownAZIcon, ArrowUpAZIcon, ArrowUpDownIcon } from "lucide-vue-next";
 import { h, nextTick, ref, watch } from "vue";
 import { DataTable, SmartTooltip, useDataTable } from "@/components";

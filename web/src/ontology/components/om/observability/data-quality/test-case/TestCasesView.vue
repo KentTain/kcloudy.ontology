@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { parseDate } from "@internationalized/date";
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import {
   BrushCleaningIcon,
   CalendarDaysIcon,

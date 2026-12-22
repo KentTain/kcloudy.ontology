@@ -7,7 +7,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { h, ref, watch } from "vue";
 import { RouterLink } from "vue-router";
 import { Badge, DataTable, useDataTable } from "@/components";

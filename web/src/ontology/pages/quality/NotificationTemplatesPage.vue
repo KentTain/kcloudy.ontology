@@ -4,7 +4,7 @@
  */
 
 import { Plus, Save } from "@lucide/vue";
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { h, onMounted, ref } from "vue";
 
 import {

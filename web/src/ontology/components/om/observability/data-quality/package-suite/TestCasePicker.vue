@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { computed, h, nextTick, ref, shallowRef, watch } from "vue";
 import { toast } from "vue-sonner";
 import { DataTable, Select, SmartTooltip, UniversalSelect, useDataTable } from "@/components";

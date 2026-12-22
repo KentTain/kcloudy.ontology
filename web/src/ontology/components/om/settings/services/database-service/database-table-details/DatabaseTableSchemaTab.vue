@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { ChevronDownIcon, ChevronRightIcon, RefreshCwIcon, SearchIcon } from "lucide-vue-next";
 import { h, ref, watch } from "vue";
 import { toast } from "vue-sonner";

@@ -62,7 +62,7 @@
   </OntologyPage>
 </template>
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { LayoutGrid, Plus, RefreshCw, Search, Table2 } from "lucide-vue-next";
 import { computed, h, ref, watch } from "vue";
 import { RouterLink, useRouter } from "vue-router";

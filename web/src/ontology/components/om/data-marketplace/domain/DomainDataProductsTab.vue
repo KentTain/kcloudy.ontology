@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { watchDebounced } from "@vueuse/core";
 import { BoxIcon, SearchIcon } from "lucide-vue-next";
 import { computed, h, ref, watch } from "vue";

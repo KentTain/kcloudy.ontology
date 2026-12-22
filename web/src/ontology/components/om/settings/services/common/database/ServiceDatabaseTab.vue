@@ -26,7 +26,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { DatabaseIcon, Loader2Icon, SearchIcon, SquarePenIcon } from "lucide-vue-next";
 import { computed, h, ref, watch } from "vue";
 import { RouterLink } from "vue-router";

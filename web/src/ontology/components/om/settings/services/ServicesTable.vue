@@ -45,7 +45,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { type LucideIcon, PlusIcon, SearchIcon, ShieldAlertIcon } from "lucide-vue-next";
 import { computed, h, ref, watch } from "vue";
 import { RouterLink } from "vue-router";

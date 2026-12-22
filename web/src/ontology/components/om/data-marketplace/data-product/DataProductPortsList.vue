@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { MoreHorizontalIcon, Trash2Icon } from "lucide-vue-next";
 import { h, ref, watch } from "vue";
 import { RouterLink } from "vue-router";

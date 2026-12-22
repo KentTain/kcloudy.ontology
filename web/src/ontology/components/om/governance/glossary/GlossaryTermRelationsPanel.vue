@@ -4,7 +4,7 @@
  * system 12 类只读（systemDefined 禁改删）+ 自定义类型 CRUD，
  * 删除在用类型按使用次数拦截；注册表约束不变。
  */
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import {
   CheckIcon,
   LockKeyholeIcon,

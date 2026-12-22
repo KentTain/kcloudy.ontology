@@ -4,7 +4,7 @@
  * 数据为实体 payload 内嵌 columns（OM 行为：columns 不建独立实体）。
  * C8 6.2：批量编辑入口（描述/tags 统一编辑），成功后向上 emit refreshed。
  */
-import type { ColumnDef } from "@tanstack/vue-table";
+import type { ColumnDef } from "@/components";
 import { h, ref } from "vue";
 
 import { Badge, Button, DataTable, useDataTable } from "@/components";
