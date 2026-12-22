@@ -76,6 +76,7 @@ const tagsTable = useDataTable<Tag>({
   enabled: () => Boolean(currentClassificationFqn.value),
   initialState: {
     columnPinning: {
+      start: [],
       end: ["actions"],
     },
   },
