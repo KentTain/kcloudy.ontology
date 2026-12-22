@@ -1,8 +1,23 @@
 <script lang="ts" setup>
-import { BaseEdge, type EdgeProps } from "@vue-flow/core";
-import { computed } from "vue";
+import { BaseEdge } from "@vue-flow/core";
+import { computed, type CSSProperties } from "vue";
 
-const props = defineProps<EdgeProps>();
+// 本地声明替代跨包 EdgeProps 类型：compiler-sfc 静态解析自子仓物理路径无法
+// 上溯主仓 node_modules，defineProps 类型须自持（本地 build 首次暴露的预存问题）
+interface SelfLoopEdgeProps {
+  id?: string;
+  interactionWidth?: number;
+  markerEnd?: string;
+  markerStart?: string;
+  path?: string;
+  sourceX: number;
+  sourceY: number;
+  style?: CSSProperties;
+  targetX: number;
+  targetY: number;
+}
+
+const props = defineProps<SelfLoopEdgeProps>();
 
 const edgePath = computed(() => {
   const sourceX = props.sourceX;
