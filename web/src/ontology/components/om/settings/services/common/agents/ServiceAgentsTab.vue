@@ -240,6 +240,7 @@ const columns: ColumnDef<IngestionPipelineEntity>[] = [
 
 const agentsTable = useDataTable<IngestionPipelineEntity>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   enabled: () => !airflowLoading.value && !airflowError.value,
   remoteFetchFn: fetchRows,
 });

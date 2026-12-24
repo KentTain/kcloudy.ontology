@@ -162,6 +162,7 @@ const columns: ColumnDef<Metric>[] = [
 
 const metricAlonTable = useDataTable<Metric>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: fetchRows,
 });
 

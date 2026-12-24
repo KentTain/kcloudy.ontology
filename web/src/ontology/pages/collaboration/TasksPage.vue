@@ -206,6 +206,7 @@ const columns: ColumnDef<OmTask>[] = [
 
 const dataTable = useDataTable<OmTask>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: async ({ page, page_size }) => {
     const me = currentUserId.value;
     const response = await listTasksPage({

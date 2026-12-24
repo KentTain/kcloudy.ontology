@@ -115,6 +115,7 @@ const schemaTable = useDataTable<FlattenedTableColumn>({
       pageIndex: 0,
       pageSize: 50,
     },
+    columnPinning: { start: [], end: ["actions"] },
   },
   remoteFetchFn: fetchRows,
 });

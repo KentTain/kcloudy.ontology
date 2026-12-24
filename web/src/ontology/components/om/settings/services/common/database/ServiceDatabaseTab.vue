@@ -177,6 +177,7 @@ const columns: ColumnDef<DatabaseAssetEntity>[] = [
 
 const databasesTable = useDataTable<DatabaseAssetEntity>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: fetchRows,
 });
 

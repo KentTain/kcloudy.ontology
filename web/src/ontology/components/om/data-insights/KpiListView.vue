@@ -127,6 +127,7 @@ const columns: ColumnDef<Kpi>[] = [
 
 const tableState = useDataTable<Kpi>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   enabled: () => false,
   remoteFetchFn: fetchRows,
 });

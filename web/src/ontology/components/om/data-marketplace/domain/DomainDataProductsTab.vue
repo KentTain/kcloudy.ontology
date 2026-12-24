@@ -84,6 +84,7 @@ const columns: ColumnDef<DataProduct>[] = [
 
 const dataProductAlonTable = useDataTable<DataProduct>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   enabled: () => Boolean(currentDomainFqn.value),
   remoteFetchFn: fetchRows,
 });

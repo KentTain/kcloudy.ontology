@@ -76,6 +76,7 @@ const columns: ColumnDef<Domain>[] = [
 
 const subDomainAlonTable = useDataTable<Domain>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   enabled: () => Boolean(currentDomainFqn.value),
   remoteFetchFn: fetchRows,
 });

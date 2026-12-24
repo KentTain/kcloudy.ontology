@@ -121,6 +121,7 @@ const columns: ColumnDef<GlossaryTermRelationType>[] = [
 
 const relationTable = useDataTable<GlossaryTermRelationType>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   enabled: () => initialized.value,
   remoteFetchFn: fetchRows,
 });

@@ -73,6 +73,7 @@ const customPropertyAlonTable = useDataTable<CustomProperty>({
       pageIndex: 0,
       pageSize: 1000,
     },
+    columnPinning: { start: [], end: ["actions"] },
   },
   remoteFetchFn: fetchRows,
 });

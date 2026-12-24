@@ -114,6 +114,7 @@ const columns: ColumnDef<DatabaseSchemaEntity>[] = [
 
 const schemasTable = useDataTable<DatabaseSchemaEntity>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   columnVisibility: () => ({
     usage: props.permissions.ViewUsage,
   }),

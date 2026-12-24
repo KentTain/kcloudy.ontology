@@ -119,6 +119,7 @@ const isDetailRoute = computed(() => route.path !== "/ontology/observability/ale
 
 const alertsTable = useDataTable<EventSubscription>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: fetchRows,
 });
 

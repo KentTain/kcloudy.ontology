@@ -92,6 +92,7 @@ const columns: ColumnDef<NotificationTemplate>[] = [
 
 const templateTable = useDataTable<NotificationTemplate>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: async ({ page, page_size }) => {
     const start = (page - 1) * page_size;
     return {

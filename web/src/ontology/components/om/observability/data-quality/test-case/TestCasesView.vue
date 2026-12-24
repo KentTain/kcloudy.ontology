@@ -196,6 +196,7 @@ const columns: ColumnDef<TestCase>[] = [
 
 const table = useDataTable<TestCase>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: fetchRows,
 });
 

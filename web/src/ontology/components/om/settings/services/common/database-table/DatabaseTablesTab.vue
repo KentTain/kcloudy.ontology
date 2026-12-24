@@ -150,6 +150,7 @@ const columns: ColumnDef<TableEntity>[] = [
 
 const tablesTable = useDataTable<TableEntity>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: fetchRows,
 });
 

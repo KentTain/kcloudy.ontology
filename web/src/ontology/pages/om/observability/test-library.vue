@@ -179,6 +179,7 @@ const testDefinitionAlonTable = useDataTable<TestDefinition>({
       pageIndex: 0,
       pageSize: 10,
     },
+    columnPinning: { start: [], end: ["actions"] },
   },
   remoteFetchFn: fetchRows,
 });

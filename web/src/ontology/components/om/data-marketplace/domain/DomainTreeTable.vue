@@ -119,6 +119,7 @@ const hasExpandableRows = computed(() => tableRows.value.some((row) => hasChildr
 
 const domainTreeTable = useDataTable<DomainTreeRow>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: fetchRows,
 });
 

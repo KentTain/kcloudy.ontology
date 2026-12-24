@@ -112,6 +112,7 @@ const columns: ColumnDef<EventSubscription>[] = [
 
 const alertsTable = useDataTable<EventSubscription>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: fetchRows,
 });
 

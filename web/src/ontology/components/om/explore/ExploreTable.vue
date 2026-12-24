@@ -51,6 +51,7 @@ const columns: ColumnDef<MetadataAsset>[] = [
 
 const assetAlonTable = useDataTable<MetadataAsset>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   enabled: () => false,
   remoteFetchFn: fetchRows,
 });

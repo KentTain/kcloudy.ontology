@@ -278,6 +278,7 @@ const columns: ColumnDef<OntologyIndividual>[] = [
 ];
 const individualTable = useDataTable<OntologyIndividual>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: async ({ page, page_size }) => ({
     data: filteredRows.value.slice((page - 1) * page_size, page * page_size),
     total: filteredRows.value.length,

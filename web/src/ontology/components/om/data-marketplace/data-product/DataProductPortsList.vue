@@ -82,6 +82,7 @@ const columns: ColumnDef<DataProductPort>[] = [
 
 const table = useDataTable<DataProductPort>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: fetchRows,
 });
 

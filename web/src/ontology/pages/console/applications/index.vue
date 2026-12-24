@@ -169,6 +169,7 @@ const columns: ColumnDef<OntologyApplication>[] = [
 ];
 const appDataTable = useDataTable<OntologyApplication>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: async ({ page, page_size }) => ({
     data: filtered.value.slice((page - 1) * page_size, page * page_size),
     total: filtered.value.length,

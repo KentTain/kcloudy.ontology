@@ -241,6 +241,7 @@ const columns: ColumnDef<OntologyJob>[] = [
 ];
 const jobTable = useDataTable<OntologyJob>({
   columns,
+  initialState: { columnPinning: { start: [], end: ["actions"] } },
   remoteFetchFn: async () => ({ data: jobsRows.value, total: jobsRows.value.length }),
 });
 watch([jobsRows], () => void jobTable.refresh(true), { immediate: true });
