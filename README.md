@@ -31,4 +31,4 @@ cd ../kcloudy.ai-platform/web/vue && pnpm exec vitest run tests/ontology
 
 ## 发布方式
 
-子仓 GitHub 侧 main push 触发发布流水线（`.github/workflows/release.yml`）：构建全合一镜像（uvicorn + 内嵌 nginx 前端）→ 推送 → SSH master 滚动 publish 编排（ont.kcloudy.com）→ 健康检查 → GitHub Release。deploy-master 环境需审批放行。
+单部署收敛后（2026-12-24，本体中心并入平台单部署），ontology 前后端随主仓镜像发版：本仓 push（origin + github 双远端）→ 主仓 bump gitlink → 主仓 CI 构建镜像（platform-api 已含 ontology/metadata_ingestion 模块；前端单 SPA 双域承载 ont.kcloudy.com 与平台域）→ 主仓流水线滚动。原子仓发布流水线（`.github/workflows/release.yml` 全合一镜像）已退役删除，历史形态见 git。
