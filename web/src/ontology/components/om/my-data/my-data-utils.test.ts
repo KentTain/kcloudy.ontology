@@ -66,11 +66,12 @@ describe("my-data-utils", () => {
       "/ontology/database-table/db.schema.t"
     );
     expect(getEntityPath({ entityType: "topic", fullyQualifiedName: "kafka.orders" })).toBe(
-      "/ontology/explore?entityType=topic&search=kafka.orders"
+      "/ontology/topics/kafka.orders"
     );
+    // topic 属元数据资产，详情路由优先且忽略 domainFqn（explore 兜底仅服务非资产类型）
     expect(
       getEntityPath({ entityType: "topic", fullyQualifiedName: "kafka.orders" }, "sales.domain")
-    ).toBe("/ontology/explore?entityType=topic&search=kafka.orders&domainFqn=sales.domain");
+    ).toBe("/ontology/topics/kafka.orders");
     expect(getExploreSearchPath("orders", "sales.domain")).toBe(
       "/ontology/explore?search=orders&domainFqn=sales.domain"
     );
