@@ -35,7 +35,7 @@ controllers/services/models/schemas 四层与 entities/ 均按**功能域**分�
 | glossary_pack_registry.py | 内置本体包常量（hr-open/fibo/fhir/gs1/epcis/isa-95，全 starter 形态无 typed 关系）+ 包校验/摘要 |
 | common/ | 模块公共工具（jsonb_utils/json_patch/entity_link/exceptions） |
 | tasks/ listeners/ | 定时任务（快照/KPI 评估/profiler）与消息监听（事件匹配投递） |
-| migrations/versions/ | alembic 001-002 |
+| migrations/versions/ | alembic 单一 001 全量初始（历史链 002~004 已并入） |
 
 ## 接口契约
 

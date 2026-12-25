@@ -12,7 +12,7 @@
 |------|------|
 | 语言 | Python 3.12+ |
 | Web 框架 | FastAPI |
-| ORM / 迁移 | SQLAlchemy 2.0（`Mapped`/`mapped_column`）、Alembic（模块独立迁移 001-002） |
+| ORM / 迁移 | SQLAlchemy 2.0（`Mapped`/`mapped_column`）、Alembic（单一 001 全量初始，历史链已并入） |
 | 配置 / 校验 | Pydantic 2.x、YAML 配置（经主仓 framework） |
 | 元数据契约 | OM 2.0.7 REST（camelCase、无 code/data 包装），ometa Python client 零补丁直连 |
 | 图/RDF | Apache AGE（openCypher）+ Fuseki（工作区持久图）+ rdflib/pyshacl/owlrl |

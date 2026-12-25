@@ -82,7 +82,7 @@ src/ontology/
 ├── common/                      # jsonb_utils / json_patch / exceptions 等公共工具
 ├── tasks/                       # 定时任务：每日快照 / KPI 评估 / profiler
 ├── listeners/                   # 事件匹配 → 告警投递队列
-├── migrations/versions/         # alembic 001-002
+├── migrations/versions/         # alembic 单一 001 全量初始
 ├── scripts/                     # 运维脚本（pinyin 回填）
 ├── examples/                    # 可运行示例（HR 报告面：python -m ontology.examples.hr_report_demo）
 └── docs/                        # 运维手册（AGE resync）
@@ -153,12 +153,7 @@ web/vue/src/ontology/                   前端（pages 按本体中心/元数据
 
 ## 数据库迁移
 
-alembic 001-002（全链重放通过；修订号总长 ≤32 字符——`alembic_version` varchar(32) 约束）：
-
-| 版本 | 内容 |
-|------|------|
-| 001 | 初始 schema（实体引擎核心表、双中心核心表） |
-| 002 | 双中心工作区双域表（om_ontology_application 本体应用 + om_ontology_job 异步任务；迁移 022/023 已并入） |
+alembic 单一 001（全量初始，历史链 002~004 已并入；修订号总长 ≤32 字符——`alembic_version` varchar(32) 约束）：68 表终态建表（实体引擎核心表、工作区双域表 om_ontology_application/om_ontology_job、映射修订历史 om_mapping_revision）；已归属 metadata_ingestion 的五张采集表（service_entity 两表 + ingestion_pipeline_entity 两表 + om_pipeline_run）不再建，004_drop_legacy_ingestion_tables 对偶清理随之退役。
 
 ## 操作示例
 

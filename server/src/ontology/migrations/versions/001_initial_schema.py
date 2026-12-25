@@ -1,4 +1,4 @@
-"""Ontology 模块全量初始 schema（迁移链 002~021 已并入）
+"""Ontology 模块全量初始 schema（历史迁移链已全量并入）
 
 Revision ID: 001_initial_schema
 Revises:
@@ -6,13 +6,24 @@ Create Date: 2026-09-25
 
 - 创建 ontology schema 并预防性启用扩展：pgvector（P2 向量召回）、
   pg_jieba（中文全文）、Apache AGE（P3 元数据级知识图谱）、uuid-ossp
-- 70 张表：实体族（核心列 + payload JSONB + 版本快照 + 软删标记 deleted）、
+- 68 张表：实体族（核心列 + payload JSONB + 版本快照 + 软删标记 deleted）、
   共享边表 entity_relation、向量索引表 entity_embedding（HNSW 余弦）、
   质量/告警/洞察/数据面/协作/契约等 OM 对等子域表
 - 历史数据迁移（014 内置质量定义种子、020 术语关系类型种子、021 默认自动化
   规则种子）不并入：020 关系类型由注册表服务首次访问惰性物化（全部租户）；
   014/021 为默认租户一次性写入，按数据处理迁移舍弃，需要时经 API 重建
 - 表与列中文注释随模型 __table_comment__/comment 统一带出
+
+本轮并入的增量迁移（以模型元数据为唯一真相）：
+- 002_workspace_domains：om_ontology_application / om_ontology_job（本体应用
+  工作区双域表，双中心批 A/E）
+- 003_mapping_governance：om_mapping_revision（映射修订历史）；唯一约束按
+  模型终态以唯一索引形态落（uq_om_mapping_revision_no，Index(unique=True)），
+  修正旧迁移的 UniqueConstraint 形态漂移
+- 原 001 所建五张采集表（service_entity 两表 + ingestion_pipeline_entity 两表
+  + om_pipeline_run）随本版移除：已归属 metadata_ingestion schema（MI 底座化
+  批 B 终态）；004_drop_legacy_ingestion_tables（全新库五张空表对偶清理）
+  失去存在场景，不并入
 """
 from collections.abc import Sequence
 
@@ -422,41 +433,6 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_ontology_glossary_term_entity_version_entity_id'), 'glossary_term_entity_version', ['entity_id'], unique=False, schema='ontology')
     op.create_index(op.f('ix_ontology_glossary_term_entity_version_tenant_id'), 'glossary_term_entity_version', ['tenant_id'], unique=False, schema='ontology')
-    op.create_table('ingestion_pipeline_entity',
-    sa.Column('name', sa.String(length=256), nullable=False, comment='实体名称'),
-    sa.Column('fully_qualified_name', sa.String(length=1024), nullable=False, comment='全限定名（. 分隔层级）'),
-    sa.Column('version', sa.Numeric(precision=10, scale=3), nullable=False, comment='OM 小数版本序列'),
-    sa.Column('deleted', sa.Boolean(), nullable=False, comment='软删标记'),
-    sa.Column('payload', postgresql.JSONB(astext_type=sa.Text()), nullable=False, comment='OM json 列等价（实体完整 JSON）'),
-    sa.Column('id', sa.String(length=36), nullable=False, comment='主键ID'),
-    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='创建时间'),
-    sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='更新时间'),
-    sa.Column('tenant_id', sa.String(length=36), nullable=False, comment='租户ID'),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('tenant_id', 'fully_qualified_name', name='uq_ingestion_pipeline_entity_tenant_fqn'),
-    schema='ontology',
-    comment='摄取管线实体'
-    )
-    op.create_index(op.f('ix_ontology_ingestion_pipeline_entity_deleted'), 'ingestion_pipeline_entity', ['deleted'], unique=False, schema='ontology')
-    op.create_index(op.f('ix_ontology_ingestion_pipeline_entity_name'), 'ingestion_pipeline_entity', ['name'], unique=False, schema='ontology')
-    op.create_index(op.f('ix_ontology_ingestion_pipeline_entity_tenant_id'), 'ingestion_pipeline_entity', ['tenant_id'], unique=False, schema='ontology')
-    op.create_table('ingestion_pipeline_entity_version',
-    sa.Column('entity_id', sa.String(length=36), nullable=False, comment='实体 ID'),
-    sa.Column('name', sa.String(length=256), nullable=False, comment='实体名称（快照）'),
-    sa.Column('fully_qualified_name', sa.String(length=1024), nullable=False, comment='全限定名（快照）'),
-    sa.Column('version', sa.Numeric(precision=10, scale=3), nullable=False, comment='该快照的版本号'),
-    sa.Column('payload', postgresql.JSONB(astext_type=sa.Text()), nullable=False, comment='该版本实体完整 JSON 快照'),
-    sa.Column('id', sa.String(length=36), nullable=False, comment='主键ID'),
-    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='创建时间'),
-    sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='更新时间'),
-    sa.Column('tenant_id', sa.String(length=36), nullable=False, comment='租户ID'),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('tenant_id', 'entity_id', 'version', name='uq_ingestion_pipeline_entity_version_entity_version'),
-    schema='ontology',
-    comment='摄取管线版本历史'
-    )
-    op.create_index(op.f('ix_ontology_ingestion_pipeline_entity_version_entity_id'), 'ingestion_pipeline_entity_version', ['entity_id'], unique=False, schema='ontology')
-    op.create_index(op.f('ix_ontology_ingestion_pipeline_entity_version_tenant_id'), 'ingestion_pipeline_entity_version', ['tenant_id'], unique=False, schema='ontology')
     op.create_table('metric_entity',
     sa.Column('name', sa.String(length=256), nullable=False, comment='实体名称'),
     sa.Column('fully_qualified_name', sa.String(length=1024), nullable=False, comment='全限定名（. 分隔层级）'),
@@ -804,6 +780,27 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_ontology_om_kpi_version_entity_id'), 'om_kpi_version', ['entity_id'], unique=False, schema='ontology')
     op.create_index(op.f('ix_ontology_om_kpi_version_tenant_id'), 'om_kpi_version', ['tenant_id'], unique=False, schema='ontology')
+    op.create_table('om_mapping_revision',
+    sa.Column('id', sa.String(length=36), nullable=False, comment='主键ID'),
+    sa.Column('mapping_id', sa.String(length=64), nullable=False, comment='被修订映射的资源 URI（图内 id）'),
+    sa.Column('application_id', sa.String(length=64), nullable=False, comment='归属应用（应用删除时随映射语义失效，不级联删）'),
+    sa.Column('revision_no', sa.Integer(), nullable=False, comment='同一映射内自增（1 起）'),
+    sa.Column('action', sa.String(length=16), nullable=False, comment='create/update/review/delete'),
+    sa.Column('version', sa.Integer(), nullable=False, server_default=sa.text('0'), comment='动作发生时的映射版本'),
+    sa.Column('operator_id', sa.String(length=64), nullable=False, server_default='system', comment='操作人（缺失记 system）'),
+    sa.Column('comment', sa.Text(), nullable=True, comment='审核意见（create/update 为空）'),
+    sa.Column('snapshot', postgresql.JSONB(astext_type=sa.Text()), nullable=False, comment='变更后的完整映射内容（delete 存变更前内容）'),
+    sa.Column('tenant_id', sa.String(length=36), nullable=False, comment='租户ID'),
+    sa.Column('created_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('now()'), comment='创建时间'),
+    sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('now()'), comment='更新时间'),
+    sa.Column('created_by', sa.String(length=36), nullable=True, comment='创建人'),
+    sa.Column('updated_by', sa.String(length=36), nullable=True, comment='更新人'),
+    sa.PrimaryKeyConstraint('id'),
+    schema='ontology',
+    comment='映射修订历史'
+    )
+    op.create_index(op.f('ix_ontology_om_mapping_revision_tenant_id'), 'om_mapping_revision', ['tenant_id'], unique=False, schema='ontology')
+    op.create_index('uq_om_mapping_revision_no', 'om_mapping_revision', ['tenant_id', 'mapping_id', 'revision_no'], unique=True, schema='ontology')
     op.create_table('om_notification_template',
     sa.Column('name', sa.String(length=256), nullable=False, comment='实体名称'),
     sa.Column('fully_qualified_name', sa.String(length=1024), nullable=False, comment='全限定名（. 分隔层级）'),
@@ -839,24 +836,50 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_ontology_om_notification_template_version_entity_id'), 'om_notification_template_version', ['entity_id'], unique=False, schema='ontology')
     op.create_index(op.f('ix_ontology_om_notification_template_version_tenant_id'), 'om_notification_template_version', ['tenant_id'], unique=False, schema='ontology')
-    op.create_table('om_pipeline_run',
-    sa.Column('pipeline_fqn', sa.String(length=1024), nullable=False, comment='管线全限定名'),
-    sa.Column('run_id', sa.String(length=64), nullable=False, comment='运行 ID'),
-    sa.Column('status', sa.String(length=32), nullable=False, comment='运行状态'),
-    sa.Column('started_at', sa.DateTime(timezone=True), nullable=True, comment='开始时间'),
-    sa.Column('ended_at', sa.DateTime(timezone=True), nullable=True, comment='结束时间'),
-    sa.Column('log_ref', sa.String(length=512), nullable=True, comment='日志对象存储引用（MinIO object key）'),
+    op.create_table('om_ontology_application',
     sa.Column('id', sa.String(length=36), nullable=False, comment='主键ID'),
-    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='创建时间'),
-    sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='更新时间'),
+    sa.Column('name', sa.String(length=64), nullable=False, comment='稳定标识（API 路径用，创建后不可改）'),
+    sa.Column('display_name', sa.String(length=256), nullable=True, comment='展示名（缺失时前端回退 name）'),
+    sa.Column('description', sa.Text(), nullable=True, comment='应用说明'),
+    sa.Column('config', postgresql.JSONB(astext_type=sa.Text()), server_default=sa.text("'{}'::jsonb"), nullable=False, comment='关联配置 {productDomains, metadataSources, linkedGlossaries}'),
     sa.Column('tenant_id', sa.String(length=36), nullable=False, comment='租户ID'),
+    sa.Column('created_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('now()'), comment='创建时间'),
+    sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('now()'), comment='更新时间'),
+    sa.Column('created_by', sa.String(length=36), nullable=True, comment='创建人'),
+    sa.Column('updated_by', sa.String(length=36), nullable=True, comment='更新人'),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('tenant_id', 'pipeline_fqn', 'run_id', name='uq_om_pipeline_run_run'),
+    sa.UniqueConstraint('tenant_id', 'name', name='uq_om_ontology_application_tenant_name'),
     schema='ontology',
-    comment='管线运行记录'
+    comment='本体应用'
     )
-    op.create_index('ix_om_pipeline_run_lookup', 'om_pipeline_run', ['tenant_id', 'pipeline_fqn', 'started_at'], unique=False, schema='ontology')
-    op.create_index(op.f('ix_ontology_om_pipeline_run_tenant_id'), 'om_pipeline_run', ['tenant_id'], unique=False, schema='ontology')
+    op.create_index('ix_om_ontology_application_tenant', 'om_ontology_application', ['tenant_id', 'created_at'], unique=False, schema='ontology')
+    op.create_index(op.f('ix_ontology_om_ontology_application_tenant_id'), 'om_ontology_application', ['tenant_id'], unique=False, schema='ontology')
+    op.create_table('om_ontology_job',
+    sa.Column('id', sa.String(length=36), nullable=False, comment='主键ID'),
+    sa.Column('job_type', sa.String(length=32), nullable=False, comment='INFERENCE/INDIVIDUAL_GENERATION/SHACL_VALIDATION/RELEASE_PUBLISH'),
+    sa.Column('application_id', sa.String(length=36), nullable=False, comment='所属本体应用 id（跨表无外键，应用层校验）'),
+    sa.Column('status', sa.String(length=16), nullable=False, server_default='QUEUED', comment='QUEUED/RUNNING/SUCCEEDED/FAILED/CANCELLED'),
+    sa.Column('params', postgresql.JSONB(astext_type=sa.Text()), nullable=False, server_default=sa.text("'{}'::jsonb"), comment='入参快照'),
+    sa.Column('result', postgresql.JSONB(astext_type=sa.Text()), nullable=True, comment='结果报告'),
+    sa.Column('error', sa.Text(), nullable=True, comment='失败原因'),
+    sa.Column('processed', sa.Integer(), nullable=False, server_default=sa.text('0'), comment='已处理数'),
+    sa.Column('total', sa.Integer(), nullable=True, comment='总数（缺失时前端按计数展示）'),
+    sa.Column('parent_job_id', sa.String(length=36), nullable=True, comment='重试父任务（重试创建新 job）'),
+    sa.Column('tenant_id', sa.String(length=36), nullable=False, comment='租户ID'),
+    sa.Column('created_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('now()'), comment='创建时间'),
+    sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('now()'), comment='更新时间'),
+    sa.Column('created_by', sa.String(length=36), nullable=True, comment='创建人'),
+    sa.Column('updated_by', sa.String(length=36), nullable=True, comment='更新人'),
+    sa.Column('submitted_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('now()'), comment='提交时间'),
+    sa.Column('started_at', sa.DateTime(timezone=True), nullable=True, comment='开始时间'),
+    sa.Column('finished_at', sa.DateTime(timezone=True), nullable=True, comment='终态时间'),
+    sa.PrimaryKeyConstraint('id'),
+    schema='ontology',
+    comment='本体异步任务'
+    )
+    op.create_index(op.f('ix_ontology_om_ontology_job_tenant_id'), 'om_ontology_job', ['tenant_id'], unique=False, schema='ontology')
+    op.create_index('ix_om_ontology_job_app', 'om_ontology_job', ['tenant_id', 'application_id', 'status'], unique=False, schema='ontology')
+    op.create_index('ix_om_ontology_job_type', 'om_ontology_job', ['tenant_id', 'job_type', 'status'], unique=False, schema='ontology')
     op.create_table('om_profile',
     sa.Column('fqn', sa.String(length=1024), nullable=False, comment='画像对象全限定名'),
     sa.Column('column_name', sa.String(length=256), nullable=True, comment='列画像的列名（表/系统画像为空）'),
@@ -1114,43 +1137,6 @@ def upgrade() -> None:
     )
     op.create_index('ix_om_web_analytic_event_lookup', 'om_web_analytic_event', ['tenant_id', 'event_ts'], unique=False, schema='ontology')
     op.create_index(op.f('ix_ontology_om_web_analytic_event_tenant_id'), 'om_web_analytic_event', ['tenant_id'], unique=False, schema='ontology')
-    op.create_table('service_entity',
-    sa.Column('entity_type', sa.String(length=64), nullable=False, comment='服务实体类型（OM entityType）'),
-    sa.Column('name', sa.String(length=256), nullable=False, comment='实体名称'),
-    sa.Column('fully_qualified_name', sa.String(length=1024), nullable=False, comment='全限定名（. 分隔层级）'),
-    sa.Column('version', sa.Numeric(precision=10, scale=3), nullable=False, comment='OM 小数版本序列'),
-    sa.Column('deleted', sa.Boolean(), nullable=False, comment='软删标记'),
-    sa.Column('payload', postgresql.JSONB(astext_type=sa.Text()), nullable=False, comment='OM json 列等价（实体完整 JSON）'),
-    sa.Column('id', sa.String(length=36), nullable=False, comment='主键ID'),
-    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='创建时间'),
-    sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='更新时间'),
-    sa.Column('tenant_id', sa.String(length=36), nullable=False, comment='租户ID'),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('tenant_id', 'entity_type', 'fully_qualified_name', name='uq_service_entity_tenant_type_fqn'),
-    schema='ontology',
-    comment='数据源服务实体'
-    )
-    op.create_index(op.f('ix_ontology_service_entity_deleted'), 'service_entity', ['deleted'], unique=False, schema='ontology')
-    op.create_index(op.f('ix_ontology_service_entity_entity_type'), 'service_entity', ['entity_type'], unique=False, schema='ontology')
-    op.create_index(op.f('ix_ontology_service_entity_name'), 'service_entity', ['name'], unique=False, schema='ontology')
-    op.create_index(op.f('ix_ontology_service_entity_tenant_id'), 'service_entity', ['tenant_id'], unique=False, schema='ontology')
-    op.create_table('service_entity_version',
-    sa.Column('entity_id', sa.String(length=36), nullable=False, comment='实体 ID'),
-    sa.Column('name', sa.String(length=256), nullable=False, comment='实体名称（快照）'),
-    sa.Column('fully_qualified_name', sa.String(length=1024), nullable=False, comment='全限定名（快照）'),
-    sa.Column('version', sa.Numeric(precision=10, scale=3), nullable=False, comment='该快照的版本号'),
-    sa.Column('payload', postgresql.JSONB(astext_type=sa.Text()), nullable=False, comment='该版本实体完整 JSON 快照'),
-    sa.Column('id', sa.String(length=36), nullable=False, comment='主键ID'),
-    sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='创建时间'),
-    sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False, comment='更新时间'),
-    sa.Column('tenant_id', sa.String(length=36), nullable=False, comment='租户ID'),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('tenant_id', 'entity_id', 'version', name='uq_service_entity_version_entity_version'),
-    schema='ontology',
-    comment='服务版本历史'
-    )
-    op.create_index(op.f('ix_ontology_service_entity_version_entity_id'), 'service_entity_version', ['entity_id'], unique=False, schema='ontology')
-    op.create_index(op.f('ix_ontology_service_entity_version_tenant_id'), 'service_entity_version', ['tenant_id'], unique=False, schema='ontology')
     op.create_table('table_entity',
     sa.Column('name', sa.String(length=256), nullable=False, comment='实体名称'),
     sa.Column('fully_qualified_name', sa.String(length=1024), nullable=False, comment='全限定名（. 分隔层级）'),
